@@ -1,0 +1,27 @@
+{
+  "mode": "dry-run",
+  "endpoint": "https://www.googleapis.com/upload/youtube/v3/videos",
+  "part": "snippet,status",
+  "metadataPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\metadata_retention_en.json",
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s-retention.mp4",
+  "body": {
+    "snippet": {
+      "title": "The AI Shorts trap: retention beats volume #Shorts",
+      "description": "Most AI Shorts do not fail because they are too slow to produce.\nThey fail because the hook, payoff, and loop are weak.\n\nThis test uses AI-generated background footage with local English overlays.",
+      "tags": [
+        "AI Shorts",
+        "YouTube Shorts",
+        "creator economy",
+        "retention",
+        "AI video"
+      ],
+      "categoryId": "27"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  },
+  "note": "Set SHORTS_AGENT_DRY_RUN=false and YOUTUBE_ACCESS_TOKEN for a real upload."
+}

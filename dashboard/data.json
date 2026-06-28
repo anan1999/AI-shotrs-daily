@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-28T05:43:09.923Z",
+  "generatedAt": "2026-06-28T06:01:17.825Z",
   "channel": {
     "channelName": "Daily AI Shorts Lab",
     "language": "zh-TW",
@@ -102,6 +102,7 @@
   "summary": {
     "totalEpisodes": 1,
     "qaPassed": 1,
+    "retentionPassed": 1,
     "uploaded": 1,
     "privateUploads": 1,
     "totalCostUsd": 3.6,
@@ -162,6 +163,12 @@
         "size": "720x1280",
         "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s.mp4"
       },
+      "retention": {
+        "status": "PASS",
+        "goal": "maximize completion rate before scaling daily AI Shorts production",
+        "gatePath": "episodes/2026-06-27-ai-shorts-pipeline-001/retention_gate_en_20s.json",
+        "failed": []
+      },
       "cost": {
         "totalUsd": 3.6,
         "withinBudget": true,
@@ -198,6 +205,12 @@
             "provider": "openai-sora-2",
             "costUsd": 2,
             "note": "Estimated cost for one 20-second 720x1280 text-free Sora 2 generation."
+          },
+          {
+            "item": "retention-overlay-render",
+            "provider": "local-powerpoint-com",
+            "costUsd": 0,
+            "note": "Rendered English retention overlays locally over the text-free Sora background."
           }
         ]
       },
@@ -237,6 +250,13 @@
             "exists": true
           },
           {
+            "name": "video-sora-20s-retention.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s-retention.mp4",
+            "sizeBytes": 2657277,
+            "updatedAt": "2026-06-28T05:58:54.865Z",
+            "exists": true
+          },
+          {
             "name": "video-sora-20s.mp4",
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s.mp4",
             "sizeBytes": 10646050,
@@ -271,6 +291,13 @@
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-ai-preview.json",
             "sizeBytes": 958,
             "updatedAt": "2026-06-27T15:00:41.998Z",
+            "exists": true
+          },
+          {
+            "name": "upload_request_video-sora-20s-retention.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-sora-20s-retention.json",
+            "sizeBytes": 1197,
+            "updatedAt": "2026-06-28T05:59:43.407Z",
             "exists": true
           },
           {

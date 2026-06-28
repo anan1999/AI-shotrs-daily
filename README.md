@@ -37,10 +37,14 @@ This creates a sample daily package with:
 npm run daily -- --dry-run
 npm run plan -- --date 2026-06-27
 npm run draft
+npm run overlay:english20
+npm run retention:gate
 npm run render:ppt -- -EpisodeDir episodes/2026-06-27-ai-shorts-pipeline-001
 npm run render:ppt -- -EpisodeDir episodes/2026-06-27-ai-shorts-pipeline-001 -HeroImagePath assets/ai-workflow-visual.png -OutputName video-ai-preview
+npm run render:overlay -- -EpisodeDir episodes/2026-06-27-ai-shorts-pipeline-001 -InputVideo video-sora-20s.mp4
 npm run qa
 npm run upload -- --dry-run
+npm run upload -- --video video-sora-20s-retention.mp4 --metadata metadata_retention_en.json --dry-run
 npm run report
 npm run doctor
 npm run cost
@@ -98,7 +102,17 @@ Keep uploads `private` or `unlisted` until QA and channel policy are trusted.
 
 ## Rendering
 
-The MVP generates `storyboard.html` and `render_manifest.json` instead of a finished MP4. Add one renderer later:
+The MVP generates `storyboard.html` and `render_manifest.json` first, then uses replaceable renderers.
+For AI video, keep generated footage text-free and add readable typography locally:
+
+```powershell
+npm.cmd run overlay:english20
+npm.cmd run retention:gate
+npm.cmd run render:overlay -- -EpisodeDir episodes/2026-06-27-ai-shorts-pipeline-001 -InputVideo video-sora-20s.mp4
+npm.cmd run upload -- --video video-sora-20s-retention.mp4 --metadata metadata_retention_en.json --dry-run
+```
+
+Other renderer options:
 
 - `ffmpeg` for template-based video assembly
 - Remotion for React-based rendering

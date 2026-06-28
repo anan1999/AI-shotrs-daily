@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-06-27T11:52:27.467Z",
+  "generatedAt": "2026-06-28T06:05:00.000Z",
   "budget": {
     "currency": "USD",
     "perVideoLimitUsd": 20,
     "allowRealUpload": true,
-    "allowPaidVideoGeneration": true,
+    "allowPaidVideoGeneration": false,
     "notes": [
       "Keep this false until YouTube OAuth and the first private upload are verified.",
       "Prefer local/template rendering before paid AI video generation."
@@ -45,6 +45,12 @@
       "provider": "openai-sora-2",
       "costUsd": 2,
       "note": "Estimated cost for one 20-second 720x1280 text-free Sora 2 generation."
+    },
+    {
+      "item": "retention-overlay-render",
+      "provider": "local-powerpoint-com",
+      "costUsd": 0,
+      "note": "Rendered English retention overlays locally over the text-free Sora background."
     }
   ]
 }

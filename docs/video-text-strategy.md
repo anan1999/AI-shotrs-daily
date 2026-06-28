@@ -12,8 +12,18 @@ warped, unreadable, or inconsistent. Chinese text is especially fragile in gener
 
 1. Generate a clean, text-free vertical background with Sora.
 2. Keep `captions.srt` as the source of truth for spoken or subtitle text.
-3. Overlay captions with a known font and fixed safe zones.
-4. Upload only after QA confirms readability on mobile.
+3. Generate an English overlay manifest for the final 20-second cut.
+4. Run the retention gate before rendering.
+5. Overlay captions with a known font and fixed safe zones.
+6. Upload only after QA confirms readability on mobile.
+
+## Retention-First Overlay Rules
+
+- The hook must start at 0 seconds and land by 3 seconds.
+- Each on-screen text beat should stay under 8 words.
+- Use one strong conflict, one simple payoff, and one loopable ending.
+- Do not make volume the promise. Make retention, payoff, or audience value the promise.
+- Keep the background text-free; all readable text belongs in local overlays.
 
 ## When To Use English
 

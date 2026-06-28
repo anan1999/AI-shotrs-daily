@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-06-28T05:57:05.959Z",
+  "language": "en",
+  "durationSeconds": 20,
+  "title": "The AI Shorts Trap",
+  "subtitle": "More videos will not save a weak hook",
+  "sourceVideo": "video-sora-20s.mp4",
+  "outputName": "video-sora-20s-retention",
+  "typography": {
+    "titleFont": "Aptos Display",
+    "bodyFont": "Aptos",
+    "fallbackFont": "Arial"
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 3,
+      "text": "Most AI Shorts fail for one reason.",
+      "emphasis": "THE TRAP"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "text": "They chase volume.",
+      "emphasis": "MORE VIDEOS"
+    },
+    {
+      "start": 6,
+      "end": 9,
+      "text": "But money follows retention.",
+      "emphasis": "RETENTION WINS"
+    },
+    {
+      "start": 9,
+      "end": 13,
+      "text": "So every clip must pass three gates.",
+      "emphasis": "THREE GATES"
+    },
+    {
+      "start": 13,
+      "end": 16,
+      "text": "Hook fast.",
+      "emphasis": "HOOK"
+    },
+    {
+      "start": 16,
+      "end": 18,
+      "text": "Pay off the promise.",
+      "emphasis": "PAYOFF"
+    },
+    {
+      "start": 18,
+      "end": 20,
+      "text": "Loop the ending.",
+      "emphasis": "LOOP"
+    }
+  ],
+  "metadata": {
+    "title": "The AI Shorts trap: retention beats volume #Shorts",
+    "description": "Most AI Shorts do not fail because they are too slow to produce.\nThey fail because the hook, payoff, and loop are weak.\n\nThis test uses AI-generated background footage with local English overlays.",
+    "tags": [
+      "AI Shorts",
+      "YouTube Shorts",
+      "creator economy",
+      "retention",
+      "AI video"
+    ],
+    "privacyStatus": "private",
+    "containsSyntheticMedia": true,
+    "madeForKids": false
+  }
+}

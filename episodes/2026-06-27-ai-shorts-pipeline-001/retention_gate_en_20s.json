@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-06-28T05:57:16.720Z",
+  "episodeDir": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001",
+  "manifestPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\overlay_manifest_en_20s.json",
+  "goal": "maximize completion rate before scaling daily AI Shorts production",
+  "checks": [
+    {
+      "name": "hook_starts_immediately",
+      "pass": true,
+      "detail": "First on-screen beat starts at 0 seconds."
+    },
+    {
+      "name": "hook_lands_within_three_seconds",
+      "pass": true,
+      "detail": "The opening claim should land before the viewer has time to swipe."
+    },
+    {
+      "name": "short_segments",
+      "pass": true,
+      "detail": "Each segment stays at 8 words or fewer.",
+      "maxWords": 7
+    },
+    {
+      "name": "ascii_english_overlay",
+      "pass": true,
+      "detail": "Readable overlay text is English/ASCII only."
+    },
+    {
+      "name": "has_retention_claim",
+      "pass": true,
+      "detail": "The script explicitly frames retention as the money driver."
+    },
+    {
+      "name": "has_actionable_payoff",
+      "pass": true,
+      "detail": "The viewer gets a simple action framework, not just a warning."
+    },
+    {
+      "name": "loopable_ending",
+      "pass": true,
+      "detail": "The ending points back to the beginning for rewatch potential."
+    },
+    {
+      "name": "twenty_seconds_or_less",
+      "pass": true,
+      "detail": "The retention test is capped at 20 seconds."
+    }
+  ],
+  "recommendations": [
+    "Ready for a private/unlisted test upload.",
+    "After publishing privately, compare average view duration and rewatch behavior before making similar videos public."
+  ]
+}

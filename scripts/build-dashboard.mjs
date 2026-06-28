@@ -69,6 +69,7 @@ async function collectEpisode(dir) {
   });
   const upload = await readJson(path.join(dir, "upload_result.json"), null);
   const sora = await readLatestSoraResponse(dir, files);
+  const retention = await readLatestRetentionGate(dir, files);
 
   const videoFiles = files.filter((file) => file.name.toLowerCase().endsWith(".mp4"));
   const uploadRequests = files.filter((file) => file.name.startsWith("upload_request"));
@@ -98,6 +99,12 @@ async function collectEpisode(dir) {
       seconds: sora.response?.seconds || null,
       size: sora.response?.size || null,
       videoPath: relativePath(sora.videoPath)
+    } : null,
+    retention: retention ? {
+      status: retention.report?.status || null,
+      goal: retention.report?.goal || null,
+      gatePath: relativePath(retention.path),
+      failed: (retention.report?.checks || []).filter((check) => !check.pass).map((check) => check.name)
     } : null,
     cost: {
       totalUsd: Number(cost.totalUsd || 0),
@@ -147,16 +154,29 @@ async function readLatestSoraResponse(dir, files) {
   return null;
 }
 
+async function readLatestRetentionGate(dir, files) {
+  const candidates = files
+    .filter((file) => /^retention_gate.*\.json$/i.test(file.name))
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for (const file of candidates) {
+    const report = await readJson(path.join(dir, file.name), null);
+    if (report) return { path: path.join(dir, file.name), report };
+  }
+  return null;
+}
+
 function summarize({ episodes, usageLedger, budget }) {
   const totalCostUsd = roundMoney(episodes.reduce((sum, episode) => sum + Number(episode.cost.totalUsd || 0), 0));
   const uploaded = episodes.filter((episode) => episode.upload?.videoId).length;
   const privateUploads = episodes.filter((episode) => episode.upload?.privacyStatus === "private").length;
   const qaPassed = episodes.filter((episode) => episode.qaStatus === "PASS").length;
+  const retentionPassed = episodes.filter((episode) => episode.retention?.status === "PASS").length;
   const totalTokens = Number(usageLedger.totalTokens || 0);
   const tokenCostUsd = Number(usageLedger.totalCostUsd || 0);
   return {
     totalEpisodes: episodes.length,
     qaPassed,
+    retentionPassed,
     uploaded,
     privateUploads,
     totalCostUsd,

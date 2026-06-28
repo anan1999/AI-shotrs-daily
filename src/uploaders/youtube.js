@@ -4,8 +4,15 @@ import { readBudget } from "../steps/budget.js";
 import { getYoutubeAccessToken } from "../auth/youtube.js";
 import { pathExists, readJson, writeJson } from "../utils.js";
 
-export async function uploadYoutube({ episodeDir, dryRun = true, privacyStatus, videoFile = "video.mp4" }) {
-  const metadata = await readJson(path.join(episodeDir, "metadata.json"));
+export async function uploadYoutube({
+  episodeDir,
+  dryRun = true,
+  privacyStatus,
+  videoFile = "video.mp4",
+  metadataFile = "metadata.json"
+}) {
+  const metadataPath = path.join(episodeDir, metadataFile);
+  const metadata = await readJson(metadataPath);
   const videoPath = path.join(episodeDir, videoFile);
   const uploadBody = {
     snippet: {
@@ -31,6 +38,7 @@ export async function uploadYoutube({ episodeDir, dryRun = true, privacyStatus, 
       mode: "dry-run",
       endpoint: "https://www.googleapis.com/upload/youtube/v3/videos",
       part: "snippet,status",
+      metadataPath,
       videoPath,
       body: uploadBody,
       note: "Set SHORTS_AGENT_DRY_RUN=false and YOUTUBE_ACCESS_TOKEN for a real upload."

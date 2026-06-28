@@ -89,21 +89,43 @@ export async function runDoctor() {
     });
   }
 
+  const overlayRendererPath = path.join(projectRoot, "scripts/render-video-overlay.ps1");
+  const hasOverlayRenderer = await pathExists(overlayRendererPath);
+  checks.push({
+    name: "powerpoint_overlay_renderer",
+    pass: hasOverlayRenderer,
+    severity: hasOverlayRenderer ? "info" : "warning",
+    detail: hasOverlayRenderer
+      ? "available for text-safe Sora overlays"
+      : "missing scripts/render-video-overlay.ps1"
+  });
+
   const ffmpeg = await findExecutable("ffmpeg");
   checks.push({
     name: "ffmpeg_renderer",
     pass: Boolean(ffmpeg),
-    severity: "warning",
-    detail: ffmpeg || "not found; storyboard-only rendering is active"
+    severity: hasOverlayRenderer ? "info" : "warning",
+    detail: ffmpeg || (hasOverlayRenderer
+      ? "not found; PowerPoint overlay renderer is available"
+      : "not found; storyboard-only rendering is active")
   });
 
   const episodes = await listEpisodeDirs(episodesRoot());
+  const latestEpisode = episodes.at(-1);
   checks.push({
     name: "episode_output",
     pass: episodes.length > 0,
     severity: "info",
-    detail: episodes.at(-1) || "no episodes yet"
+    detail: latestEpisode || "no episodes yet"
   });
+  if (latestEpisode) {
+    checks.push({
+      name: "retention_overlay_video",
+      pass: await pathExists(path.join(latestEpisode, "video-sora-20s-retention.mp4")),
+      severity: "info",
+      detail: "video-sora-20s-retention.mp4"
+    });
+  }
 
   const errors = checks.filter((check) => !check.pass && !["info", "warning"].includes(check.severity));
   const warnings = checks.filter((check) => !check.pass && check.severity === "warning");
@@ -130,7 +152,7 @@ function nextActions({ checks }) {
   const actions = [];
   const missingOpenAi = checks.find((check) => check.name === "openai_optional_config" && !check.pass);
   const missingYoutube = checks.find((check) => check.name === "youtube_upload_config" && !check.pass);
-  const missingFfmpeg = checks.find((check) => check.name === "ffmpeg_renderer" && !check.pass);
+  const missingFfmpeg = checks.find((check) => check.name === "ffmpeg_renderer" && !check.pass && check.severity === "warning");
 
   if (missingOpenAi) {
     actions.push("Add OPENAI_API_KEY to .env when you want AI-written drafts instead of local templates.");

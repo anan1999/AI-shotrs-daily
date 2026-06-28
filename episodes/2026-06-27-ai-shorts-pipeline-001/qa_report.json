@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "generatedAt": "2026-06-27T12:03:15.289Z",
+  "generatedAt": "2026-06-28T06:00:05.936Z",
   "checks": [
     {
       "name": "duration",
@@ -68,6 +68,16 @@
       "details": {
         "expected": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video.mp4",
         "severity": "warning"
+      }
+    },
+    {
+      "name": "retention_gate",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "status": "PASS",
+        "gatePath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\retention_gate_en_20s.json",
+        "severity": "error"
       }
     }
   ],

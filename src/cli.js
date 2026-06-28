@@ -40,7 +40,8 @@ try {
       episodeDir,
       dryRun: !Boolean(args.real),
       privacyStatus: args.privacy,
-      videoFile: args.video || "video.mp4"
+      videoFile: args.video || "video.mp4",
+      metadataFile: args.metadata || "metadata.json"
     });
     printResult("upload", { episodeDir, upload });
   } else if (command === "doctor") {
@@ -101,7 +102,8 @@ try {
       episodeDir: planned.episodeDir,
       dryRun: !Boolean(args.real),
       privacyStatus: args.privacy,
-      videoFile: args.video || "video.mp4"
+      videoFile: args.video || "video.mp4",
+      metadataFile: args.metadata || "metadata.json"
     });
     printResult("daily", {
       episodeDir: planned.episodeDir,
@@ -142,6 +144,7 @@ Usage:
   node src/cli.js qa --episode episodes/2026-06-27-topic
   node src/cli.js upload --episode episodes/2026-06-27-topic --dry-run
   node src/cli.js upload --episode episodes/2026-06-27-topic --video video-ai-preview.mp4 --dry-run
+  node src/cli.js upload --episode episodes/2026-06-27-topic --video video.mp4 --metadata metadata_retention_en.json --dry-run
   node src/cli.js upload --episode episodes/2026-06-27-topic --real
   node src/cli.js doctor
   node src/cli.js report

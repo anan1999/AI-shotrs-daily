@@ -27,7 +27,7 @@ function renderStatus() {
 function renderMetrics() {
   const metrics = [
     ["Episodes", data.summary.totalEpisodes, `${data.summary.qaPassed} QA passed`],
-    ["Uploaded", data.summary.uploaded, `${data.summary.privateUploads} private`],
+    ["Retention", data.summary.retentionPassed || 0, "gates passed"],
     ["Spend", money.format(data.summary.totalCostUsd), `${money.format(data.summary.budgetLimitUsd)} limit`],
     ["Tokens", number.format(data.summary.totalTokens), `${money.format(data.summary.tokenCostUsd)} estimated`]
   ];
@@ -90,6 +90,7 @@ function renderEpisode(episode) {
         <div class="episode-meta">
           ${pill(episode.qaStatus, episode.qaStatus === "PASS" ? "good" : "warn")}
           ${pill(episode.privacyStatus || "private", "good")}
+          ${episode.retention ? pill(`Retention ${episode.retention.status || "UNKNOWN"}`, episode.retention.status === "PASS" ? "good" : "warn") : ""}
           ${episode.sora ? pill(`Sora ${episode.sora.status || "recorded"}`, "warn") : ""}
         </div>
       </div>
@@ -97,6 +98,7 @@ function renderEpisode(episode) {
         <div><strong>Date</strong> ${escapeHtml(episode.date || "")}</div>
         <div><strong>Cost</strong> ${money.format(episode.cost.totalUsd || 0)}</div>
         <div><strong>Tokens</strong> ${number.format(episode.usage.totalTokens || 0)}</div>
+        <div><strong>Retention</strong> ${escapeHtml(episode.retention?.status || "not checked")}</div>
         <div><strong>YouTube</strong> ${uploadUrl}</div>
       </div>
       <div class="mini-list">

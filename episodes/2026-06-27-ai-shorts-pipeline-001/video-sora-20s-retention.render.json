@@ -1,0 +1,11 @@
+﻿{
+    "status":  "rendered",
+    "renderer":  "powerpoint-com-video-overlay",
+    "generatedAt":  "2026-06-28T05:58:56.0771579Z",
+    "inputVideoPath":  "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s.mp4",
+    "manifestPath":  "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\overlay_manifest_en_20s.json",
+    "pptxPath":  "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s-retention.pptx",
+    "videoPath":  "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s-retention.mp4",
+    "durationSeconds":  20,
+    "costUsd":  0
+}

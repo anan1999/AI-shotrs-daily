@@ -1,4 +1,5 @@
 import path from "node:path";
+import { readdir } from "node:fs/promises";
 import { projectRoot, readJson, pathExists, writeJson } from "../utils.js";
 
 export async function qaEpisode({ episodeDir }) {
@@ -30,6 +31,12 @@ export async function qaEpisode({ episodeDir }) {
     expected: videoPath,
     severity: "warning"
   });
+  const retentionGate = await readLatestRetentionGate(episodeDir);
+  addCheck(checks, "retention_gate", retentionGate ? retentionGate.status === "PASS" : false, {
+    status: retentionGate?.status || "MISSING",
+    gatePath: retentionGate?.path || null,
+    severity: retentionGate ? "error" : "warning"
+  });
 
   const failed = checks.filter((check) => !check.pass && check.severity !== "warning");
   const warnings = checks.filter((check) => !check.pass && check.severity === "warning");
@@ -59,6 +66,30 @@ function buildNextActions({ failed, warnings }) {
   if (warnings.some((check) => check.name === "video_file_present")) {
     actions.push("Render video.mp4 before a real YouTube upload. Storyboard output is ready for review.");
   }
+  if (failed.some((check) => check.name === "retention_gate")) {
+    actions.push("Fix the retention gate report before upload.");
+  }
+  if (warnings.some((check) => check.name === "retention_gate")) {
+    actions.push("Run `npm.cmd run retention:gate` before upload.");
+  }
   if (!actions.length) actions.push("Ready for private/unlisted upload.");
   return actions;
+}
+
+async function readLatestRetentionGate(episodeDir) {
+  let entries = [];
+  try {
+    entries = await readdir(episodeDir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+  const gates = entries
+    .filter((entry) => entry.isFile() && /^retention_gate.*\.json$/i.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+  const latest = gates.at(-1);
+  if (!latest) return null;
+  const gatePath = path.join(episodeDir, latest);
+  const report = await readJson(gatePath, null);
+  return report ? { ...report, path: gatePath } : null;
 }
