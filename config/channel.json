@@ -1,29 +1,36 @@
 {
-  "channelName": "Daily AI Shorts Lab",
-  "language": "zh-TW",
-  "niche": "AI 工具、創作者工作流、短影音自動化",
-  "audience": "想用 AI 提高產出、但不想被工具搞得更忙的創作者與小型創業者",
-  "brandVoice": "清楚、直接、帶一點朋友式提醒，不誇大、不賣焦慮",
-  "defaultDurationSeconds": 45,
+  "channelName": "AI Shorts Lab",
+  "handleIdeas": [
+    "@AIShortsLab",
+    "@HookPayoffLoop",
+    "@RetentionLabAI"
+  ],
+  "language": "en",
+  "niche": "AI video experiments for creators who want stronger hooks, higher retention, and cleaner short-form systems.",
+  "audience": "English-speaking creators, solo operators, and AI builders testing whether short-form AI video can earn attention.",
+  "brandVoice": "Sharp, practical, cinematic, skeptical of lazy automation, focused on retention over volume.",
+  "tagline": "Hook. Payoff. Loop.",
+  "defaultDurationSeconds": 20,
   "defaultPrivacyStatus": "private",
   "syntheticMedia": true,
   "madeForKids": false,
-  "cta": "追蹤我，明天繼續拆一個 AI 工作流。",
+  "cta": "Follow for AI video tests that put retention before volume.",
   "contentPillars": [
-    "AI 工作流",
-    "短影音自動化",
-    "創作者生產力",
-    "工具比較",
-    "避坑與安全"
+    "AI Shorts experiments",
+    "Hook and retention tests",
+    "Sora and AI video prompts",
+    "Creator monetization systems",
+    "Automation with human review"
   ],
   "blockedTopics": [
-    "未查證的投資建議",
-    "醫療或法律結論",
-    "侵犯版權素材的再利用教學",
-    "保證收益或誇大成效"
+    "Guaranteed income claims",
+    "Fake YouTube analytics",
+    "Public figure impersonation",
+    "Copyrighted characters or brand marks",
+    "Unsafe financial promises"
   ],
   "qualityDefaults": {
-    "maxDurationSeconds": 180,
+    "maxDurationSeconds": 60,
     "targetAspectRatio": "9:16",
     "targetResolution": "1080x1920",
     "captionMaxCharsPerLine": 18,

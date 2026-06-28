@@ -1,0 +1,23 @@
+{
+  "status": "designed_not_applied",
+  "reason": "Current OAuth flow is scoped for youtube.upload. Channel branding updates require additional YouTube channel-management authorization.",
+  "channelId": "UCWmB1JOII4PFM0bkF7OY3tw",
+  "currentChannelTitleFromUpload": "Andrew",
+  "recommended": {
+    "name": "AI Shorts Lab",
+    "handle": "@AIShortsLab",
+    "tagline": "Hook. Payoff. Loop.",
+    "about": "AI video experiments for creators who want stronger hooks, cleaner prompts, and better retention.\n\nWe test Sora, short-form formats, automation workflows, and creator monetization ideas in public. No guaranteed-income claims, no fake analytics, no lazy volume plays. Every video asks one question: would a real viewer finish this?\n\nSynthetic media disclosed.",
+    "keywords": [
+      "AI Shorts",
+      "AI video",
+      "Sora",
+      "YouTube Shorts",
+      "creator economy",
+      "audience retention",
+      "content strategy"
+    ],
+    "bannerCopy": "Hook. Payoff. Loop.",
+    "avatarConcept": "A minimal lab mark combining a play button, a retention curve, and a spark."
+  }
+}

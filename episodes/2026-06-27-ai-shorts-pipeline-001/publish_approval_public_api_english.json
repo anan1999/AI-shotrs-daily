@@ -1,0 +1,15 @@
+{
+  "approvedAt": "2026-06-28T06:35:00.000Z",
+  "approvedBy": "user",
+  "request": "Upload to YouTube, set public, and design the channel/title/hashtags.",
+  "videoFile": "video-sora-20s-api-english.mp4",
+  "metadataFile": "metadata_public_api_english.json",
+  "requestedPrivacyStatus": "public",
+  "containsSyntheticMedia": true,
+  "madeForKids": false,
+  "notes": [
+    "User explicitly requested public upload.",
+    "Public upload may still be restricted by YouTube API project verification rules.",
+    "API-native generated text should be monitored after publishing."
+  ]
+}

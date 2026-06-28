@@ -1,47 +1,52 @@
 {
   "kind": "youtube#video",
-  "etag": "B-oGBXMiaqXzEsJzKoXHsCdmwgs",
-  "id": "PfvpAe0i1rw",
+  "etag": "gWDVhtJXYWxQMDFOdo8xwgNCnIQ",
+  "id": "tSpVFBIEUY0",
   "snippet": {
-    "publishedAt": "2026-06-27T15:08:17Z",
+    "publishedAt": "2026-06-28T06:26:34Z",
     "channelId": "UCWmB1JOII4PFM0bkF7OY3tw",
-    "title": "每天自動做一支 Shorts，先不要急著全自動公開 #AI工作流 #Shorts",
-    "description": "今天拆一個安全一點的 Shorts 自動化流程：先產生草稿，再 QA，最後才決定是否公開。",
+    "title": "AI Shorts Trap: More Videos Won't Make You Money #Shorts",
+    "description": "Most AI Shorts do not fail because creators are too slow.\nThey fail because viewers swipe before the payoff.\n\nThe test:\nHook fast.\nPay off the promise.\nLoop the ending.\n\nSynthetic video test made with Sora/OpenAI. Public experiment from AI Shorts Lab.\n\n#AIShorts #YouTubeShorts #CreatorEconomy #AIVideo #Shorts",
     "thumbnails": {
       "default": {
-        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/default.jpg?sqp=CJzN_9EG&rs=AOn4CLC7E1QxFuATyh87V9LbqLZDkqhQ1A",
+        "url": "https://i.ytimg.com/vi/tSpVFBIEUY0/default.jpg",
         "width": 120,
         "height": 90
       },
       "medium": {
-        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/mqdefault.jpg?sqp=CJzN_9EG&rs=AOn4CLD98bxzNdsQ4N7V3pp5KsuyBEObzg",
+        "url": "https://i.ytimg.com/vi/tSpVFBIEUY0/mqdefault.jpg",
         "width": 320,
         "height": 180
       },
       "high": {
-        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/hqdefault.jpg?sqp=CJzN_9EG&rs=AOn4CLBCDS6PeYzDgO2HIsgISYRQdAq4Jg",
+        "url": "https://i.ytimg.com/vi/tSpVFBIEUY0/hqdefault.jpg",
         "width": 480,
         "height": 360
       }
     },
     "channelTitle": "Andrew",
     "tags": [
-      "AI工作流",
-      "YouTubeShorts",
-      "創作者工具",
-      "短影音",
-      "自動化"
+      "AI Shorts",
+      "AI creator tools",
+      "AI video",
+      "Sora",
+      "YouTube Shorts",
+      "audience retention",
+      "content strategy",
+      "creator economy",
+      "hook payoff loop",
+      "short form video"
     ],
     "categoryId": "27",
     "liveBroadcastContent": "none",
     "localized": {
-      "title": "每天自動做一支 Shorts，先不要急著全自動公開 #AI工作流 #Shorts",
-      "description": "今天拆一個安全一點的 Shorts 自動化流程：先產生草稿，再 QA，最後才決定是否公開。"
+      "title": "AI Shorts Trap: More Videos Won't Make You Money #Shorts",
+      "description": "Most AI Shorts do not fail because creators are too slow.\nThey fail because viewers swipe before the payoff.\n\nThe test:\nHook fast.\nPay off the promise.\nLoop the ending.\n\nSynthetic video test made with Sora/OpenAI. Public experiment from AI Shorts Lab.\n\n#AIShorts #YouTubeShorts #CreatorEconomy #AIVideo #Shorts"
     }
   },
   "status": {
     "uploadStatus": "uploaded",
-    "privacyStatus": "private",
+    "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true,
