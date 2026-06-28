@@ -43,7 +43,11 @@ export async function writeProviderDryRun({ episodeDir, providerId }) {
   const script = await readJson(path.join(episodeDir, "script.json"));
   const text = narrationText(script);
   const request = buildProviderRequest({ providerId, provider, script, text });
-  const outPath = path.join(episodeDir, `provider_request_${providerId}.json`);
+  const requestName =
+    providerId === "sora"
+      ? `provider_request_${providerId}_${provider.seconds || DEFAULT_SORA_SECONDS}s.json`
+      : `provider_request_${providerId}.json`;
+  const outPath = path.join(episodeDir, requestName);
   await writeJson(outPath, request);
   return { providerId, requestPath: outPath, request };
 }
@@ -222,6 +226,9 @@ async function generateSoraVideo({ episodeDir, providerId, provider, request }) 
   const endpoint = request.endpoint || OPENAI_VIDEOS_ENDPOINT;
   const headers = { authorization: request.headers.authorization };
   const body = applyOpenAiVideoEnvOverrides(request.body);
+  const outputName = provider.output || `video-sora-${body.seconds || DEFAULT_SORA_SECONDS}s.mp4`;
+  const responseName = provider.responseName || `provider_response_${providerId}_${body.seconds || DEFAULT_SORA_SECONDS}s.json`;
+  const responsePath = path.join(episodeDir, responseName);
   const form = new FormData();
 
   for (const [key, value] of Object.entries(body)) {
@@ -237,7 +244,6 @@ async function generateSoraVideo({ episodeDir, providerId, provider, request }) 
   });
   const createText = await createResponse.text();
   const createPayload = safeJson(createText) ?? createText;
-  const responsePath = path.join(episodeDir, `provider_response_${providerId}.json`);
 
   await writeJson(responsePath, {
     provider: providerId,
@@ -278,7 +284,7 @@ async function generateSoraVideo({ episodeDir, providerId, provider, request }) 
     throw new Error(`Provider ${providerId} download failed: ${contentResponse.status} ${text}`);
   }
 
-  const videoPath = path.join(episodeDir, "video-sora.mp4");
+  const videoPath = path.join(episodeDir, outputName);
   const buffer = Buffer.from(await contentResponse.arrayBuffer());
   await writeFile(videoPath, buffer);
   await writeJson(responsePath, {
@@ -318,9 +324,9 @@ async function pollSoraVideo({ endpoint, videoId, headers, provider }) {
 function applyOpenAiVideoEnvOverrides(body) {
   return {
     ...body,
-    model: process.env.OPENAI_VIDEO_MODEL || body.model,
-    size: process.env.OPENAI_VIDEO_SIZE || body.size,
-    seconds: process.env.OPENAI_VIDEO_SECONDS || body.seconds
+    model: body.model || process.env.OPENAI_VIDEO_MODEL,
+    size: body.size || process.env.OPENAI_VIDEO_SIZE,
+    seconds: body.seconds || process.env.OPENAI_VIDEO_SECONDS
   };
 }
 

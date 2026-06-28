@@ -8,8 +8,8 @@
   },
   "body": {
     "model": "sora-2",
-    "prompt": "Create a 8-second vertical 9:16 background video for a YouTube Short.\nAn abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.\nStyle: polished SaaS product motion graphics, cinematic macro UI details, smooth timeline cards, progress indicators, review checkmarks, soft studio lighting, clean depth of field.\nImportant text rule: no readable text, no letters, no numbers, no subtitles, no captions, no labels, no logos, no typography, no fake UI words.\nComposition: leave clear negative space in the upper and lower thirds so captions can be overlaid later in post-production.\nSafety: no real people, no public figures, no copyrighted characters, no copyrighted music, no brand marks.\nTheme: review-first AI workflow automation for creators.",
+    "prompt": "Create a 20-second vertical 9:16 background video for a YouTube Short.\nAn abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.\nStyle: polished SaaS product motion graphics, cinematic macro UI details, smooth timeline cards, progress indicators, review checkmarks, soft studio lighting, clean depth of field.\nImportant text rule: no readable text, no letters, no numbers, no subtitles, no captions, no labels, no logos, no typography, no fake UI words.\nComposition: leave clear negative space in the upper and lower thirds so captions can be overlaid later in post-production.\nSafety: no real people, no public figures, no copyrighted characters, no copyrighted music, no brand marks.\nTheme: review-first AI workflow automation for creators.",
     "size": "720x1280",
-    "seconds": "8"
+    "seconds": "20"
   }
 }

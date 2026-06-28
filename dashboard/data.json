@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-28T05:20:34.859Z",
+  "generatedAt": "2026-06-28T05:43:09.923Z",
   "channel": {
     "channelName": "Daily AI Shorts Lab",
     "language": "zh-TW",
@@ -104,7 +104,7 @@
     "qaPassed": 1,
     "uploaded": 1,
     "privateUploads": 1,
-    "totalCostUsd": 0.8,
+    "totalCostUsd": 3.6,
     "tokenCostUsd": 0.001,
     "totalTokens": 50,
     "budgetLimitUsd": 20,
@@ -158,12 +158,12 @@
         "status": "completed",
         "progress": 100,
         "model": "sora-2",
-        "seconds": "8",
+        "seconds": "20",
         "size": "720x1280",
-        "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora.mp4"
+        "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s.mp4"
       },
       "cost": {
-        "totalUsd": 0.8,
+        "totalUsd": 3.6,
         "withinBudget": true,
         "entries": [
           {
@@ -186,6 +186,18 @@
             "provider": "openai-sora-2",
             "costUsd": 0.8,
             "note": "Estimated cost for one 8-second 720x1280 Sora 2 smoke test."
+          },
+          {
+            "item": "sora-8s-video-generation-retry",
+            "provider": "openai-sora-2",
+            "costUsd": 0.8,
+            "note": "Estimated cost for an unintended 8-second generation caused by OPENAI_VIDEO_SECONDS overriding the 20-second provider config."
+          },
+          {
+            "item": "sora-20s-video-generation",
+            "provider": "openai-sora-2",
+            "costUsd": 2,
+            "note": "Estimated cost for one 20-second 720x1280 text-free Sora 2 generation."
           }
         ]
       },
@@ -225,6 +237,20 @@
             "exists": true
           },
           {
+            "name": "video-sora-20s.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s.mp4",
+            "sizeBytes": 10646050,
+            "updatedAt": "2026-06-28T05:40:54.826Z",
+            "exists": true
+          },
+          {
+            "name": "video-sora-8s.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-8s.mp4",
+            "sizeBytes": 3832890,
+            "updatedAt": "2026-06-28T05:26:43.801Z",
+            "exists": true
+          },
+          {
             "name": "video-sora.mp4",
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora.mp4",
             "sizeBytes": 3875689,
@@ -245,6 +271,13 @@
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-ai-preview.json",
             "sizeBytes": 958,
             "updatedAt": "2026-06-27T15:00:41.998Z",
+            "exists": true
+          },
+          {
+            "name": "upload_request_video-sora-20s.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-sora-20s.json",
+            "sizeBytes": 956,
+            "updatedAt": "2026-06-28T05:41:37.092Z",
             "exists": true
           },
           {

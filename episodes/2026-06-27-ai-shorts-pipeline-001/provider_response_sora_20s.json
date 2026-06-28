@@ -1,0 +1,39 @@
+{
+  "provider": "sora",
+  "stage": "completed",
+  "create": {
+    "id": "video_6a40b2ece6788190959061933f018a6006bfd45c5394b8af",
+    "object": "video",
+    "created_at": 1782625005,
+    "status": "queued",
+    "completed_at": null,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": null,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 0,
+    "prompt": "Create a 20-second vertical 9:16 background video for a YouTube Short.\r\nAn abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.\r\nStyle: polished SaaS product motion graphics, cinematic macro UI details, smooth timeline cards, progress indicators, review checkmarks, soft studio lighting, clean depth of field.\r\nImportant text rule: no readable text, no letters, no numbers, no subtitles, no captions, no labels, no logos, no typography, no fake UI words.\r\nComposition: leave clear negative space in the upper and lower thirds so captions can be overlaid later in post-production.\r\nSafety: no real people, no public figures, no copyrighted characters, no copyrighted music, no brand marks.\r\nTheme: review-first AI workflow automation for creators.",
+    "remixed_from_video_id": null,
+    "seconds": "20",
+    "size": "720x1280"
+  },
+  "response": {
+    "id": "video_6a40b2ece6788190959061933f018a6006bfd45c5394b8af",
+    "object": "video",
+    "created_at": 1782625005,
+    "status": "completed",
+    "completed_at": 1782625246,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": 1782798046,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 100,
+    "prompt": "Create a 20-second vertical 9:16 background video for a YouTube Short.\r\nAn abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.\r\nStyle: polished SaaS product motion graphics, cinematic macro UI details, smooth timeline cards, progress indicators, review checkmarks, soft studio lighting, clean depth of field.\r\nImportant text rule: no readable text, no letters, no numbers, no subtitles, no captions, no labels, no logos, no typography, no fake UI words.\r\nComposition: leave clear negative space in the upper and lower thirds so captions can be overlaid later in post-production.\r\nSafety: no real people, no public figures, no copyrighted characters, no copyrighted music, no brand marks.\r\nTheme: review-first AI workflow automation for creators.",
+    "remixed_from_video_id": null,
+    "seconds": "20",
+    "size": "720x1280"
+  },
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s.mp4"
+}

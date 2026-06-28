@@ -61,15 +61,15 @@ async function collectEpisode(dir) {
   const metadata = await readJson(path.join(dir, "metadata.json"), {});
   const qa = await readJson(path.join(dir, "qa_report.json"), {});
   const cost = await readJson(path.join(dir, "cost_ledger.json"), {});
+  const files = await collectFiles(dir);
   const usage = await readJson(path.join(dir, "usage_ledger.json"), {
     totalTokens: 0,
     totalCostUsd: 0,
     entries: []
   });
   const upload = await readJson(path.join(dir, "upload_result.json"), null);
-  const sora = await readJson(path.join(dir, "provider_response_sora.json"), null);
+  const sora = await readLatestSoraResponse(dir, files);
 
-  const files = await collectFiles(dir);
   const videoFiles = files.filter((file) => file.name.toLowerCase().endsWith(".mp4"));
   const uploadRequests = files.filter((file) => file.name.startsWith("upload_request"));
   const topic = plan.chosen || episode.topic || {};
@@ -134,6 +134,17 @@ async function collectFiles(dir) {
     });
   }
   return rows.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function readLatestSoraResponse(dir, files) {
+  const candidates = files
+    .filter((file) => /^provider_response_sora.*\.json$/i.test(file.name))
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for (const file of candidates) {
+    const response = await readJson(path.join(dir, file.name), null);
+    if (response) return response;
+  }
+  return null;
 }
 
 function summarize({ episodes, usageLedger, budget }) {

@@ -10,7 +10,7 @@
       "Prefer local/template rendering before paid AI video generation."
     ]
   },
-  "totalUsd": 0.8,
+  "totalUsd": 3.6,
   "withinBudget": true,
   "entries": [
     {
@@ -33,6 +33,18 @@
       "provider": "openai-sora-2",
       "costUsd": 0.8,
       "note": "Estimated cost for one 8-second 720x1280 Sora 2 smoke test."
+    },
+    {
+      "item": "sora-8s-video-generation-retry",
+      "provider": "openai-sora-2",
+      "costUsd": 0.8,
+      "note": "Estimated cost for an unintended 8-second generation caused by OPENAI_VIDEO_SECONDS overriding the 20-second provider config."
+    },
+    {
+      "item": "sora-20s-video-generation",
+      "provider": "openai-sora-2",
+      "costUsd": 2,
+      "note": "Estimated cost for one 20-second 720x1280 text-free Sora 2 generation."
     }
   ]
 }
