@@ -1,0 +1,83 @@
+{
+  "updatedAt": "2026-06-27",
+  "currency": "USD",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "models": {
+    "gpt-5.4-mini": {
+      "inputPerMillion": 0.75,
+      "cachedInputPerMillion": 0.075,
+      "outputPerMillion": 4.5
+    },
+    "gpt-5.4": {
+      "inputPerMillion": 2.5,
+      "cachedInputPerMillion": 0.25,
+      "outputPerMillion": 15
+    },
+    "gpt-5.5": {
+      "inputPerMillion": 5,
+      "cachedInputPerMillion": 0.5,
+      "outputPerMillion": 30
+    },
+    "gpt-5.3-codex": {
+      "inputPerMillion": 1.75,
+      "cachedInputPerMillion": 0.175,
+      "outputPerMillion": 14
+    },
+    "sora-2-720p": {
+      "videoPerSecond": 0.1
+    },
+    "sora-2-pro-1080p": {
+      "videoPerSecond": 0.7
+    }
+  },
+  "profiles": {
+    "current-local-template": {
+      "description": "Current repository with no OpenAI API key: local templates, storyboard-only, dry-run upload.",
+      "model": null,
+      "inputTokens": 0,
+      "cachedInputTokens": 0,
+      "outputTokens": 0,
+      "videoSeconds": 0
+    },
+    "api-mini-draft": {
+      "description": "Planner + scriptwriter with gpt-5.4-mini, no AI video generation.",
+      "model": "gpt-5.4-mini",
+      "inputTokens": 4500,
+      "cachedInputTokens": 0,
+      "outputTokens": 2200,
+      "videoSeconds": 0
+    },
+    "api-full-draft": {
+      "description": "Planner + scriptwriter with gpt-5.4, no AI video generation.",
+      "model": "gpt-5.4",
+      "inputTokens": 4500,
+      "cachedInputTokens": 0,
+      "outputTokens": 2200,
+      "videoSeconds": 0
+    },
+    "codex-managed-review": {
+      "description": "Codex automation overhead estimate when it inspects files and reports status. Actual Codex app billing may differ from API token rates.",
+      "model": "gpt-5.3-codex",
+      "inputTokens": 25000,
+      "cachedInputTokens": 5000,
+      "outputTokens": 3000,
+      "videoSeconds": 0
+    },
+    "sora-45s-720p": {
+      "description": "Optional pure AI video generation estimate for a 45-second 720p Sora 2 render.",
+      "model": "sora-2-720p",
+      "inputTokens": 0,
+      "cachedInputTokens": 0,
+      "outputTokens": 0,
+      "videoSeconds": 45
+    },
+    "sora-45s-1080p-pro": {
+      "description": "Optional pure AI video generation estimate for a 45-second 1080p Sora 2 Pro render.",
+      "model": "sora-2-pro-1080p",
+      "inputTokens": 0,
+      "cachedInputTokens": 0,
+      "outputTokens": 0,
+      "videoSeconds": 45
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "provider": "sora",
+  "stage": "completed",
+  "create": {
+    "id": "video_6a3ff18e2ea48190bf719ba03b5097710fe3e5c879f1d61b",
+    "object": "video",
+    "created_at": 1782575502,
+    "status": "queued",
+    "completed_at": null,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": null,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 0,
+    "prompt": "Vertical 9:16 YouTube Shorts visual. No real people, no public figures, no copyrighted characters or music.\r\nUse clean abstract interface-inspired motion graphics, kinetic captions, and readable visual metaphors.\r\nNarration context:\r\n你想每天自動做 Shorts？先別急著讓它直接公開。\r\n比較穩的做法，是把 AI 助理拆成四段：選題、寫稿、產出素材、最後做 QA。\r\n真正危險的不是自動化，而是沒有審核。版權、事實錯誤、標題太誇張，都應該在上傳前被擋下來。\r\n所以第一版只做 private 草稿：AI 每天把影片包做好，你確認沒問題，再決定要不要公開。\r\n追蹤我，明天繼續拆一個 AI 工作流。",
+    "remixed_from_video_id": null,
+    "seconds": "8",
+    "size": "720x1280"
+  },
+  "response": {
+    "id": "video_6a3ff18e2ea48190bf719ba03b5097710fe3e5c879f1d61b",
+    "object": "video",
+    "created_at": 1782575502,
+    "status": "completed",
+    "completed_at": 1782575607,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": 1782748407,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 100,
+    "prompt": "Vertical 9:16 YouTube Shorts visual. No real people, no public figures, no copyrighted characters or music.\r\nUse clean abstract interface-inspired motion graphics, kinetic captions, and readable visual metaphors.\r\nNarration context:\r\n你想每天自動做 Shorts？先別急著讓它直接公開。\r\n比較穩的做法，是把 AI 助理拆成四段：選題、寫稿、產出素材、最後做 QA。\r\n真正危險的不是自動化，而是沒有審核。版權、事實錯誤、標題太誇張，都應該在上傳前被擋下來。\r\n所以第一版只做 private 草稿：AI 每天把影片包做好，你確認沒問題，再決定要不要公開。\r\n追蹤我，明天繼續拆一個 AI 工作流。",
+    "remixed_from_video_id": null,
+    "seconds": "8",
+    "size": "720x1280"
+  },
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora.mp4"
+}

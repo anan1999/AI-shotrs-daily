@@ -1,0 +1,51 @@
+{
+  "kind": "youtube#video",
+  "etag": "B-oGBXMiaqXzEsJzKoXHsCdmwgs",
+  "id": "PfvpAe0i1rw",
+  "snippet": {
+    "publishedAt": "2026-06-27T15:08:17Z",
+    "channelId": "UCWmB1JOII4PFM0bkF7OY3tw",
+    "title": "每天自動做一支 Shorts，先不要急著全自動公開 #AI工作流 #Shorts",
+    "description": "今天拆一個安全一點的 Shorts 自動化流程：先產生草稿，再 QA，最後才決定是否公開。",
+    "thumbnails": {
+      "default": {
+        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/default.jpg?sqp=CJzN_9EG&rs=AOn4CLC7E1QxFuATyh87V9LbqLZDkqhQ1A",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/mqdefault.jpg?sqp=CJzN_9EG&rs=AOn4CLD98bxzNdsQ4N7V3pp5KsuyBEObzg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i9.ytimg.com/vi/PfvpAe0i1rw/hqdefault.jpg?sqp=CJzN_9EG&rs=AOn4CLBCDS6PeYzDgO2HIsgISYRQdAq4Jg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "channelTitle": "Andrew",
+    "tags": [
+      "AI工作流",
+      "YouTubeShorts",
+      "創作者工具",
+      "短影音",
+      "自動化"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "localized": {
+      "title": "每天自動做一支 Shorts，先不要急著全自動公開 #AI工作流 #Shorts",
+      "description": "今天拆一個安全一點的 Shorts 自動化流程：先產生草稿，再 QA，最後才決定是否公開。"
+    }
+  },
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  }
+}

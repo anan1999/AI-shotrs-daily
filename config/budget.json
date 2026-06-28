@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "perVideoLimitUsd": 20,
+  "allowRealUpload": true,
+  "allowPaidVideoGeneration": false,
+  "notes": [
+    "Keep this false until YouTube OAuth and the first private upload are verified.",
+    "Prefer local/template rendering before paid AI video generation."
+  ]
+}

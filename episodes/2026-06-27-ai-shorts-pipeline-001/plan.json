@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "id": "ai-shorts-pipeline-001",
+      "title": "每天自動做一支 Shorts，先不要急著全自動公開",
+      "reason": "Fits 短影音自動化 and can be explained in one crisp idea.",
+      "risk": "low"
+    },
+    {
+      "id": "prompt-to-video-002",
+      "title": "一個好 Shorts prompt 應該輸出哪些東西",
+      "reason": "Fits AI 工作流 and can be explained in one crisp idea.",
+      "risk": "low"
+    },
+    {
+      "id": "creator-safety-003",
+      "title": "AI 產片最容易踩的三個坑",
+      "reason": "Fits 避坑與安全 and can be explained in one crisp idea.",
+      "risk": "low"
+    }
+  ],
+  "chosen": {
+    "id": "ai-shorts-pipeline-001",
+    "title": "每天自動做一支 Shorts，先不要急著全自動公開",
+    "pillar": "短影音自動化",
+    "angle": "把自動化拆成企劃、製作、QA、上傳草稿四段，避免機器亂發片。",
+    "reason": "Today is a good fit for a safety-first automation angle."
+  },
+  "date": "2026-06-27",
+  "episodeDir": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001",
+  "generatedBy": "local-template"
+}

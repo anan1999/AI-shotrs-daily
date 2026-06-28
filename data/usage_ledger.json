@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-06-28T05:18:39.482Z",
+  "currency": "USD",
+  "totalTokens": 50,
+  "totalCostUsd": 0.001,
+  "entries": [
+    {
+      "recordedAt": "2026-06-28T05:18:39.479Z",
+      "provider": "openai",
+      "source": "openai:smoke",
+      "model": "gpt-5.5",
+      "responseId": "resp_066608cd184bf0d7006a40aeadc9e48193abb047279da08e46",
+      "episodeDir": null,
+      "usage": {
+        "inputTokens": 21,
+        "cachedInputTokens": 0,
+        "outputTokens": 29,
+        "totalTokens": 50
+      },
+      "costUsd": 0.001,
+      "metadata": {
+        "purpose": "dashboard connectivity smoke test"
+      }
+    }
+  ]
+}

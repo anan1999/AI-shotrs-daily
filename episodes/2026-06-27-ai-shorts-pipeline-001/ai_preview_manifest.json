@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-06-27T12:03:00Z",
+  "mode": "local-powerpoint-ai-visual",
+  "budgetLimitUsd": 20,
+  "estimatedProjectApiCostUsd": 0,
+  "notes": [
+    "This is an AI visual-assisted video, not a paid text-to-video generation job.",
+    "The AI image was generated with Codex built-in image generation and copied into the project.",
+    "The video was rendered locally with PowerPoint COM."
+  ],
+  "assets": {
+    "aiVisual": "assets/ai-workflow-visual.png",
+    "powerPoint": "episodes/2026-06-27-ai-shorts-pipeline-001/video-ai-preview.pptx",
+    "video": "episodes/2026-06-27-ai-shorts-pipeline-001/video-ai-preview.mp4",
+    "previewDir": "episodes/2026-06-27-ai-shorts-pipeline-001/ppt-preview-ai",
+    "uploadDryRun": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-ai-preview.json"
+  },
+  "paidVideoProviders": {
+    "sora": "disabled",
+    "heygen": "disabled",
+    "d-id": "disabled"
+  }
+}

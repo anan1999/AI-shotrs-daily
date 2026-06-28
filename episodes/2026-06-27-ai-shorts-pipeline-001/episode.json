@@ -1,0 +1,12 @@
+{
+  "date": "2026-06-27",
+  "topic": {
+    "id": "ai-shorts-pipeline-001",
+    "title": "每天自動做一支 Shorts，先不要急著全自動公開",
+    "pillar": "短影音自動化",
+    "angle": "把自動化拆成企劃、製作、QA、上傳草稿四段，避免機器亂發片。",
+    "reason": "Today is a good fit for a safety-first automation angle."
+  },
+  "status": "initialized",
+  "createdAt": "2026-06-27T11:29:30.393Z"
+}

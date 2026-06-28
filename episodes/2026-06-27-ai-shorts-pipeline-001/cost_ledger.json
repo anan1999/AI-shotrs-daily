@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-06-27T11:52:27.467Z",
+  "budget": {
+    "currency": "USD",
+    "perVideoLimitUsd": 20,
+    "allowRealUpload": true,
+    "allowPaidVideoGeneration": true,
+    "notes": [
+      "Keep this false until YouTube OAuth and the first private upload are verified.",
+      "Prefer local/template rendering before paid AI video generation."
+    ]
+  },
+  "totalUsd": 0.8,
+  "withinBudget": true,
+  "entries": [
+    {
+      "item": "local-template-planning",
+      "provider": "local",
+      "costUsd": 0
+    },
+    {
+      "item": "powerpoint-render",
+      "provider": "local-office",
+      "costUsd": 0
+    },
+    {
+      "item": "youtube-upload-dry-run",
+      "provider": "local",
+      "costUsd": 0
+    },
+    {
+      "item": "sora-8s-video-generation",
+      "provider": "openai-sora-2",
+      "costUsd": 0.8,
+      "note": "Estimated cost for one 8-second 720x1280 Sora 2 smoke test."
+    }
+  ]
+}

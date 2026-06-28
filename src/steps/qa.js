@@ -1,0 +1,64 @@
+import path from "node:path";
+import { projectRoot, readJson, pathExists, writeJson } from "../utils.js";
+
+export async function qaEpisode({ episodeDir }) {
+  const config = await readJson(path.join(projectRoot, "config/channel.json"));
+  const draft = await readJson(path.join(episodeDir, "script.json"));
+  const metadata = await readJson(path.join(episodeDir, "metadata.json"));
+  const videoPath = path.join(episodeDir, "video.mp4");
+
+  const checks = [];
+  addCheck(checks, "duration", draft.targetDurationSeconds <= config.qualityDefaults.maxDurationSeconds, {
+    targetDurationSeconds: draft.targetDurationSeconds,
+    maxDurationSeconds: config.qualityDefaults.maxDurationSeconds
+  });
+  addCheck(checks, "has_hook", Boolean(draft.hook && draft.hook.length >= 8), {
+    hook: draft.hook
+  });
+  addCheck(checks, "has_captions", await pathExists(path.join(episodeDir, "captions.srt")), {});
+  addCheck(checks, "metadata_privacy", ["private", "unlisted"].includes(metadata.privacyStatus), {
+    privacyStatus: metadata.privacyStatus
+  });
+  addCheck(checks, "synthetic_media_disclosure", metadata.containsSyntheticMedia === Boolean(config.syntheticMedia), {
+    configuredSyntheticMedia: config.syntheticMedia,
+    metadataContainsSyntheticMedia: metadata.containsSyntheticMedia
+  });
+  addCheck(checks, "asset_rights_notes", draft.assets.every((asset) => asset.rightsNote), {
+    assets: draft.assets
+  });
+  addCheck(checks, "video_file_present", await pathExists(videoPath), {
+    expected: videoPath,
+    severity: "warning"
+  });
+
+  const failed = checks.filter((check) => !check.pass && check.severity !== "warning");
+  const warnings = checks.filter((check) => !check.pass && check.severity === "warning");
+  const report = {
+    status: failed.length ? "FAIL" : warnings.length ? "PASS_WITH_WARNINGS" : "PASS",
+    generatedAt: new Date().toISOString(),
+    checks,
+    nextActions: buildNextActions({ failed, warnings })
+  };
+
+  await writeJson(path.join(episodeDir, "qa_report.json"), report);
+  return report;
+}
+
+function addCheck(checks, name, pass, details, severity = details.severity || "error") {
+  checks.push({ name, pass: Boolean(pass), severity, details });
+}
+
+function buildNextActions({ failed, warnings }) {
+  const actions = [];
+  if (failed.some((check) => check.name === "metadata_privacy")) {
+    actions.push("Change metadata privacyStatus to private or unlisted before upload.");
+  }
+  if (failed.some((check) => check.name === "asset_rights_notes")) {
+    actions.push("Add rights notes for every asset before publishing.");
+  }
+  if (warnings.some((check) => check.name === "video_file_present")) {
+    actions.push("Render video.mp4 before a real YouTube upload. Storyboard output is ready for review.");
+  }
+  if (!actions.length) actions.push("Ready for private/unlisted upload.");
+  return actions;
+}

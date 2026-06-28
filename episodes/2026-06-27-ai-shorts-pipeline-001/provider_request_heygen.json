@@ -1,0 +1,29 @@
+{
+  "mode": "dry-run",
+  "provider": "heygen",
+  "endpoint": "https://api.heygen.com/v2/video/generate",
+  "headers": {
+    "x-api-key": "${HEYGEN_API_KEY}",
+    "content-type": "application/json"
+  },
+  "body": {
+    "video_inputs": [
+      {
+        "character": {
+          "type": "avatar",
+          "avatar_id": "${HEYGEN_AVATAR_ID}"
+        },
+        "voice": {
+          "type": "text",
+          "input_text": "你想每天自動做 Shorts？先別急著讓它直接公開。\n比較穩的做法，是把 AI 助理拆成四段：選題、寫稿、產出素材、最後做 QA。\n真正危險的不是自動化，而是沒有審核。版權、事實錯誤、標題太誇張，都應該在上傳前被擋下來。\n所以第一版只做 private 草稿：AI 每天把影片包做好，你確認沒問題，再決定要不要公開。\n追蹤我，明天繼續拆一個 AI 工作流。",
+          "voice_id": "${HEYGEN_VOICE_ID}"
+        }
+      }
+    ],
+    "dimension": {
+      "width": 1080,
+      "height": 1920
+    },
+    "title": "Daily Shorts Agent draft"
+  }
+}

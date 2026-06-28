@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+oauth-*.out.log
+oauth-*.err.log
+sora-generate.out.log
+sora-generate.err.log
+episodes/*/oauth-token.json
+episodes/*/tmp/
+dashboard/.cache/
+.DS_Store
+Thumbs.db

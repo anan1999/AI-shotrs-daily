@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-06-27",
+  "budgetLimitUsd": 20,
+  "defaultProvider": "local-powerpoint-ai-visual",
+  "providers": {
+    "local-powerpoint-ai-visual": {
+      "enabled": true,
+      "kind": "local-render",
+      "description": "Use built-in image generation for a visual asset, then render a vertical MP4 locally with PowerPoint.",
+      "estimatedCostUsd": 0,
+      "requires": ["PowerPoint COM"],
+      "output": "video-ai-preview.mp4"
+    },
+    "sora": {
+      "enabled": false,
+      "kind": "paid-ai-video",
+      "description": "OpenAI Videos API / Sora 2 text-to-video generation. Default smoke test is a short vertical 8s render.",
+      "endpoint": "https://api.openai.com/v1/videos",
+      "model": "sora-2",
+      "size": "720x1280",
+      "seconds": "8",
+      "promptLanguage": "en",
+      "textMode": "text-free-background",
+      "visualBrief": "An abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.",
+      "pollIntervalMs": 10000,
+      "pollTimeoutMs": 1800000,
+      "estimatedCostUsd": 0.8,
+      "requires": ["OPENAI_API_KEY", "paid video generation approval"]
+    },
+    "heygen": {
+      "enabled": false,
+      "kind": "paid-avatar-video",
+      "description": "Avatar-based explainer video generation.",
+      "estimatedCostUsdFor45s": null,
+      "requires": ["HEYGEN_API_KEY", "paid video generation approval"]
+    },
+    "d-id": {
+      "enabled": false,
+      "kind": "paid-avatar-video",
+      "description": "Avatar/talking-head video generation.",
+      "estimatedCostUsdFor45s": null,
+      "requires": ["DID_AUTH_HEADER", "DID_SOURCE_URL", "paid video generation approval"]
+    }
+  }
+}

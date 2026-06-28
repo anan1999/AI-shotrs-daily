@@ -1,0 +1,268 @@
+{
+  "generatedAt": "2026-06-28T05:20:34.859Z",
+  "channel": {
+    "channelName": "Daily AI Shorts Lab",
+    "language": "zh-TW",
+    "niche": "AI 工具、創作者工作流、短影音自動化",
+    "audience": "想用 AI 提高產出、但不想被工具搞得更忙的創作者與小型創業者",
+    "brandVoice": "清楚、直接、帶一點朋友式提醒，不誇大、不賣焦慮",
+    "defaultDurationSeconds": 45,
+    "defaultPrivacyStatus": "private",
+    "syntheticMedia": true,
+    "madeForKids": false,
+    "cta": "追蹤我，明天繼續拆一個 AI 工作流。",
+    "contentPillars": [
+      "AI 工作流",
+      "短影音自動化",
+      "創作者生產力",
+      "工具比較",
+      "避坑與安全"
+    ],
+    "blockedTopics": [
+      "未查證的投資建議",
+      "醫療或法律結論",
+      "侵犯版權素材的再利用教學",
+      "保證收益或誇大成效"
+    ],
+    "qualityDefaults": {
+      "maxDurationSeconds": 180,
+      "targetAspectRatio": "9:16",
+      "targetResolution": "1080x1920",
+      "captionMaxCharsPerLine": 18,
+      "requireSourceNotesForFacts": true
+    }
+  },
+  "budget": {
+    "currency": "USD",
+    "perVideoLimitUsd": 20,
+    "allowRealUpload": true,
+    "allowPaidVideoGeneration": false,
+    "notes": [
+      "Keep this false until YouTube OAuth and the first private upload are verified.",
+      "Prefer local/template rendering before paid AI video generation."
+    ]
+  },
+  "providers": {
+    "updatedAt": "2026-06-27",
+    "budgetLimitUsd": 20,
+    "defaultProvider": "local-powerpoint-ai-visual",
+    "providers": {
+      "local-powerpoint-ai-visual": {
+        "enabled": true,
+        "kind": "local-render",
+        "description": "Use built-in image generation for a visual asset, then render a vertical MP4 locally with PowerPoint.",
+        "estimatedCostUsd": 0,
+        "requires": [
+          "PowerPoint COM"
+        ],
+        "output": "video-ai-preview.mp4"
+      },
+      "sora": {
+        "enabled": false,
+        "kind": "paid-ai-video",
+        "description": "OpenAI Videos API / Sora 2 text-to-video generation. Default smoke test is a short vertical 8s render.",
+        "endpoint": "https://api.openai.com/v1/videos",
+        "model": "sora-2",
+        "size": "720x1280",
+        "seconds": "8",
+        "promptLanguage": "en",
+        "textMode": "text-free-background",
+        "visualBrief": "An abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.",
+        "pollIntervalMs": 10000,
+        "pollTimeoutMs": 1800000,
+        "estimatedCostUsd": 0.8,
+        "requires": [
+          "OPENAI_API_KEY",
+          "paid video generation approval"
+        ]
+      },
+      "heygen": {
+        "enabled": false,
+        "kind": "paid-avatar-video",
+        "description": "Avatar-based explainer video generation.",
+        "estimatedCostUsdFor45s": null,
+        "requires": [
+          "HEYGEN_API_KEY",
+          "paid video generation approval"
+        ]
+      },
+      "d-id": {
+        "enabled": false,
+        "kind": "paid-avatar-video",
+        "description": "Avatar/talking-head video generation.",
+        "estimatedCostUsdFor45s": null,
+        "requires": [
+          "DID_AUTH_HEADER",
+          "DID_SOURCE_URL",
+          "paid video generation approval"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "totalEpisodes": 1,
+    "qaPassed": 1,
+    "uploaded": 1,
+    "privateUploads": 1,
+    "totalCostUsd": 0.8,
+    "tokenCostUsd": 0.001,
+    "totalTokens": 50,
+    "budgetLimitUsd": 20,
+    "withinBudget": true
+  },
+  "usageLedger": {
+    "generatedAt": "2026-06-28T05:18:39.482Z",
+    "currency": "USD",
+    "totalTokens": 50,
+    "totalCostUsd": 0.001,
+    "entries": [
+      {
+        "recordedAt": "2026-06-28T05:18:39.479Z",
+        "provider": "openai",
+        "source": "openai:smoke",
+        "model": "gpt-5.5",
+        "responseId": "resp_066608cd184bf0d7006a40aeadc9e48193abb047279da08e46",
+        "episodeDir": null,
+        "usage": {
+          "inputTokens": 21,
+          "cachedInputTokens": 0,
+          "outputTokens": 29,
+          "totalTokens": 50
+        },
+        "costUsd": 0.001,
+        "metadata": {
+          "purpose": "dashboard connectivity smoke test"
+        }
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "id": "2026-06-27-ai-shorts-pipeline-001",
+      "date": "2026-06-27",
+      "topic": "每天自動做一支 Shorts，先不要急著全自動公開",
+      "pillar": "短影音自動化",
+      "privacyStatus": "private",
+      "qaStatus": "PASS",
+      "publishBlockingIssues": [],
+      "title": "每天自動做一支 Shorts，先不要急著全自動公開 #AI工作流 #Shorts",
+      "upload": {
+        "status": "uploaded",
+        "privacyStatus": "private",
+        "videoId": "PfvpAe0i1rw",
+        "publishedAt": "2026-06-27T15:08:17Z",
+        "channelTitle": "Andrew"
+      },
+      "sora": {
+        "stage": "completed",
+        "status": "completed",
+        "progress": 100,
+        "model": "sora-2",
+        "seconds": "8",
+        "size": "720x1280",
+        "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora.mp4"
+      },
+      "cost": {
+        "totalUsd": 0.8,
+        "withinBudget": true,
+        "entries": [
+          {
+            "item": "local-template-planning",
+            "provider": "local",
+            "costUsd": 0
+          },
+          {
+            "item": "powerpoint-render",
+            "provider": "local-office",
+            "costUsd": 0
+          },
+          {
+            "item": "youtube-upload-dry-run",
+            "provider": "local",
+            "costUsd": 0
+          },
+          {
+            "item": "sora-8s-video-generation",
+            "provider": "openai-sora-2",
+            "costUsd": 0.8,
+            "note": "Estimated cost for one 8-second 720x1280 Sora 2 smoke test."
+          }
+        ]
+      },
+      "usage": {
+        "totalTokens": 0,
+        "totalCostUsd": 0,
+        "entries": []
+      },
+      "artifacts": {
+        "storyboard": {
+          "name": "storyboard.html",
+          "path": "episodes/2026-06-27-ai-shorts-pipeline-001/storyboard.html",
+          "sizeBytes": 2302,
+          "updatedAt": "2026-06-27T11:29:30.415Z",
+          "exists": true
+        },
+        "captions": {
+          "name": "captions.srt",
+          "path": "episodes/2026-06-27-ai-shorts-pipeline-001/captions.srt",
+          "sizeBytes": 631,
+          "updatedAt": "2026-06-27T11:29:30.413Z",
+          "exists": true
+        },
+        "metadata": {
+          "name": "metadata.json",
+          "path": "episodes/2026-06-27-ai-shorts-pipeline-001/metadata.json",
+          "sizeBytes": 435,
+          "updatedAt": "2026-06-27T11:29:30.394Z",
+          "exists": true
+        },
+        "videoFiles": [
+          {
+            "name": "video-ai-preview.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-ai-preview.mp4",
+            "sizeBytes": 1607919,
+            "updatedAt": "2026-06-27T12:00:09.068Z",
+            "exists": true
+          },
+          {
+            "name": "video-sora.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora.mp4",
+            "sizeBytes": 3875689,
+            "updatedAt": "2026-06-27T15:53:32.590Z",
+            "exists": true
+          },
+          {
+            "name": "video.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video.mp4",
+            "sizeBytes": 1572076,
+            "updatedAt": "2026-06-27T11:40:53.941Z",
+            "exists": true
+          }
+        ],
+        "uploadRequests": [
+          {
+            "name": "upload_request_video-ai-preview.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-ai-preview.json",
+            "sizeBytes": 958,
+            "updatedAt": "2026-06-27T15:00:41.998Z",
+            "exists": true
+          },
+          {
+            "name": "upload_request_video-sora.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-sora.json",
+            "sizeBytes": 952,
+            "updatedAt": "2026-06-27T15:53:54.275Z",
+            "exists": true
+          },
+          {
+            "name": "upload_request.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request.json",
+            "sizeBytes": 947,
+            "updatedAt": "2026-06-27T11:52:42.980Z",
+            "exists": true
+          }
+        ]
+      }
+    }
+  ]
+}

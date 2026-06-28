@@ -1,0 +1,24 @@
+{
+  "mode": "dry-run",
+  "provider": "d-id",
+  "endpoint": "https://api.d-id.com/talks",
+  "headers": {
+    "authorization": "${DID_AUTH_HEADER}",
+    "content-type": "application/json"
+  },
+  "body": {
+    "source_url": "${DID_SOURCE_URL}",
+    "script": {
+      "type": "text",
+      "input": "你想每天自動做 Shorts？先別急著讓它直接公開。\n比較穩的做法，是把 AI 助理拆成四段：選題、寫稿、產出素材、最後做 QA。\n真正危險的不是自動化，而是沒有審核。版權、事實錯誤、標題太誇張，都應該在上傳前被擋下來。\n所以第一版只做 private 草稿：AI 每天把影片包做好，你確認沒問題，再決定要不要公開。\n追蹤我，明天繼續拆一個 AI 工作流。",
+      "provider": {
+        "type": "microsoft",
+        "voice_id": "zh-TW-HsiaoChenNeural"
+      }
+    },
+    "config": {
+      "fluent": true,
+      "stitch": true
+    }
+  }
+}

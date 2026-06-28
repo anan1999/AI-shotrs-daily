@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-06-27T12:03:15.289Z",
+  "checks": [
+    {
+      "name": "duration",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "targetDurationSeconds": 45,
+        "maxDurationSeconds": 180
+      }
+    },
+    {
+      "name": "has_hook",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "hook": "你想每天自動做 Shorts？先別急著讓它直接公開。"
+      }
+    },
+    {
+      "name": "has_captions",
+      "pass": true,
+      "severity": "error",
+      "details": {}
+    },
+    {
+      "name": "metadata_privacy",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "privacyStatus": "private"
+      }
+    },
+    {
+      "name": "synthetic_media_disclosure",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "configuredSyntheticMedia": true,
+        "metadataContainsSyntheticMedia": true
+      }
+    },
+    {
+      "name": "asset_rights_notes",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "assets": [
+          {
+            "type": "screen-recording",
+            "promptOrQuery": "Record the local workflow folder and generated files.",
+            "rightsNote": "Self-created screen recording."
+          },
+          {
+            "type": "generated-image",
+            "promptOrQuery": "A clean vertical interface showing a daily AI video pipeline with checkmarks.",
+            "rightsNote": "Generate with your own licensed image model or use original UI graphics."
+          }
+        ]
+      }
+    },
+    {
+      "name": "video_file_present",
+      "pass": true,
+      "severity": "warning",
+      "details": {
+        "expected": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video.mp4",
+        "severity": "warning"
+      }
+    }
+  ],
+  "nextActions": [
+    "Ready for private/unlisted upload."
+  ]
+}

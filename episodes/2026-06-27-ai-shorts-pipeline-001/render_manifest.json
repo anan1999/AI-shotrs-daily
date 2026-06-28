@@ -1,0 +1,42 @@
+{
+  "status": "storyboard-only",
+  "reason": "No renderer is bundled in the MVP. Add ffmpeg/MoviePy/Remotion/HeyGen/D-ID here later.",
+  "expectedOutput": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video.mp4",
+  "format": {
+    "resolution": "1080x1920",
+    "aspectRatio": "9:16",
+    "maxDurationSeconds": 180
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 4,
+      "narration": "你想每天自動做 Shorts？先別急著讓它直接公開。",
+      "visual": "快速切換：企劃、腳本、字幕、上傳草稿四個步驟"
+    },
+    {
+      "start": 4,
+      "end": 13,
+      "narration": "比較穩的做法，是把 AI 助理拆成四段：選題、寫稿、產出素材、最後做 QA。",
+      "visual": "四段流程以垂直時間軸出現"
+    },
+    {
+      "start": 13,
+      "end": 25,
+      "narration": "真正危險的不是自動化，而是沒有審核。版權、事實錯誤、標題太誇張，都應該在上傳前被擋下來。",
+      "visual": "三個紅色檢查點：版權、事實、誇大"
+    },
+    {
+      "start": 25,
+      "end": 37,
+      "narration": "所以第一版只做 private 草稿：AI 每天把影片包做好，你確認沒問題，再決定要不要公開。",
+      "visual": "private draft -> review -> scheduled publish"
+    },
+    {
+      "start": 37,
+      "end": 45,
+      "narration": "追蹤我，明天繼續拆一個 AI 工作流。",
+      "visual": "乾淨收尾畫面：明天繼續拆一個 AI 工作流"
+    }
+  ]
+}

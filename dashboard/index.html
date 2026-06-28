@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Shorts Agent Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Daily Shorts Agent</p>
+        <h1>Channel Operations</h1>
+      </div>
+      <div class="status-strip" id="status-strip"></div>
+    </header>
+
+    <main>
+      <section class="metric-grid" id="metric-grid"></section>
+
+      <section class="dashboard-band">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Spend</p>
+            <h2>Cost And Tokens</h2>
+          </div>
+          <span id="generated-at" class="muted"></span>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>Budget</h3>
+            <div class="budget-bar"><span id="budget-fill"></span></div>
+            <div class="detail-row"><span>Episode spend</span><strong id="episode-spend"></strong></div>
+            <div class="detail-row"><span>Per-video limit</span><strong id="budget-limit"></strong></div>
+            <div class="detail-row"><span>Token cost</span><strong id="token-cost"></strong></div>
+          </div>
+          <div class="panel">
+            <h3>OpenAI Usage</h3>
+            <div class="token-row">
+              <strong id="total-tokens">0</strong>
+              <span>total tokens recorded</span>
+            </div>
+            <div id="usage-list" class="usage-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-band">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Production</p>
+            <h2>Episodes</h2>
+          </div>
+          <div class="segmented">
+            <button data-filter="all" class="active">All</button>
+            <button data-filter="uploaded">Uploaded</button>
+            <button data-filter="sora">Sora</button>
+          </div>
+        </div>
+        <div id="episodes" class="episode-list"></div>
+      </section>
+
+      <section class="dashboard-band">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Controls</p>
+            <h2>Provider State</h2>
+          </div>
+        </div>
+        <div id="providers" class="provider-grid"></div>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
