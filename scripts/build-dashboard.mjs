@@ -70,6 +70,7 @@ async function collectEpisode(dir) {
   const upload = await readJson(path.join(dir, "upload_result.json"), null);
   const sora = await readLatestSoraResponse(dir, files);
   const retention = await readLatestRetentionGate(dir, files);
+  const apiReview = await readLatestApiReviewGate(dir, files);
 
   const videoFiles = files.filter((file) => file.name.toLowerCase().endsWith(".mp4"));
   const uploadRequests = files.filter((file) => file.name.startsWith("upload_request"));
@@ -105,6 +106,14 @@ async function collectEpisode(dir) {
       goal: retention.report?.goal || null,
       gatePath: relativePath(retention.path),
       failed: (retention.report?.checks || []).filter((check) => !check.pass).map((check) => check.name)
+    } : null,
+    apiReview: apiReview ? {
+      status: apiReview.report?.status || null,
+      goal: apiReview.report?.goal || null,
+      gatePath: relativePath(apiReview.path),
+      warnings: (apiReview.report?.checks || [])
+        .filter((check) => !check.pass && check.severity === "warning")
+        .map((check) => check.name)
     } : null,
     cost: {
       totalUsd: Number(cost.totalUsd || 0),
@@ -157,6 +166,17 @@ async function readLatestSoraResponse(dir, files) {
 async function readLatestRetentionGate(dir, files) {
   const candidates = files
     .filter((file) => /^retention_gate.*\.json$/i.test(file.name))
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for (const file of candidates) {
+    const report = await readJson(path.join(dir, file.name), null);
+    if (report) return { path: path.join(dir, file.name), report };
+  }
+  return null;
+}
+
+async function readLatestApiReviewGate(dir, files) {
+  const candidates = files
+    .filter((file) => /^api_english_review_gate.*\.json$/i.test(file.name))
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   for (const file of candidates) {
     const report = await readJson(path.join(dir, file.name), null);

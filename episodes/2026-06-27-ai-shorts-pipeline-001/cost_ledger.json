@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-28T06:05:00.000Z",
+  "generatedAt": "2026-06-28T06:21:00.000Z",
   "budget": {
     "currency": "USD",
     "perVideoLimitUsd": 20,
@@ -10,7 +10,7 @@
       "Prefer local/template rendering before paid AI video generation."
     ]
   },
-  "totalUsd": 3.6,
+  "totalUsd": 5.6,
   "withinBudget": true,
   "entries": [
     {
@@ -51,6 +51,12 @@
       "provider": "local-powerpoint-com",
       "costUsd": 0,
       "note": "Rendered English retention overlays locally over the text-free Sora background."
+    },
+    {
+      "item": "sora-20s-api-native-english-generation",
+      "provider": "openai-sora-2",
+      "costUsd": 2,
+      "note": "Estimated cost for one 20-second 720x1280 API-native English creative test."
     }
   ]
 }

@@ -91,6 +91,7 @@ function renderEpisode(episode) {
           ${pill(episode.qaStatus, episode.qaStatus === "PASS" ? "good" : "warn")}
           ${pill(episode.privacyStatus || "private", "good")}
           ${episode.retention ? pill(`Retention ${episode.retention.status || "UNKNOWN"}`, episode.retention.status === "PASS" ? "good" : "warn") : ""}
+          ${episode.apiReview ? pill(`API ${episode.apiReview.status || "UNKNOWN"}`, episode.apiReview.status === "PASS" ? "good" : "warn") : ""}
           ${episode.sora ? pill(`Sora ${episode.sora.status || "recorded"}`, "warn") : ""}
         </div>
       </div>
@@ -99,6 +100,7 @@ function renderEpisode(episode) {
         <div><strong>Cost</strong> ${money.format(episode.cost.totalUsd || 0)}</div>
         <div><strong>Tokens</strong> ${number.format(episode.usage.totalTokens || 0)}</div>
         <div><strong>Retention</strong> ${escapeHtml(episode.retention?.status || "not checked")}</div>
+        <div><strong>API Review</strong> ${escapeHtml(episode.apiReview?.status || "not checked")}</div>
         <div><strong>YouTube</strong> ${uploadUrl}</div>
       </div>
       <div class="mini-list">

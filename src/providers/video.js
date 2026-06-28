@@ -132,7 +132,9 @@ function buildProviderRequest({ providerId, provider, script, text }) {
       mode: "dry-run",
       provider: providerId,
       endpoint: provider.endpoint || OPENAI_VIDEOS_ENDPOINT,
-      note: "Official OpenAI Videos API create request. Sora is used for text-free background footage; captions should be overlaid locally.",
+      note: provider.textMode === "api-native-english"
+        ? "Official OpenAI Videos API create request. Sora is generating the full English creative test natively."
+        : "Official OpenAI Videos API create request. Sora is used for text-free background footage; captions should be overlaid locally.",
       headers: {
         authorization: "Bearer ${OPENAI_API_KEY}"
       },
@@ -335,6 +337,15 @@ function narrationText(script) {
 }
 
 function buildSoraPrompt({ script, provider }) {
+  if (provider.promptOverride) {
+    const prompt = Array.isArray(provider.promptOverride)
+      ? provider.promptOverride.join("\n")
+      : String(provider.promptOverride);
+    return prompt
+      .replaceAll("{{duration}}", String(provider.seconds || DEFAULT_SORA_SECONDS))
+      .replaceAll("{{title}}", String(script.title || "AI Shorts"));
+  }
+
   const visualBrief =
     provider.visualBrief ||
     "An abstract AI-assisted daily video workflow moving from idea cards to storyboard, asset generation, QA review, and private upload approval.";

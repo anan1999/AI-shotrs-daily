@@ -1,0 +1,39 @@
+{
+  "status": "PASS_WITH_VISUAL_REVIEW_NEEDED",
+  "generatedAt": "2026-06-28T06:20:00.000Z",
+  "goal": "test whether API-native English video feels less rough than local overlay rendering",
+  "videoFile": "video-sora-20s-api-english.mp4",
+  "metadataFile": "metadata_api_english.json",
+  "checks": [
+    {
+      "name": "api_generation_completed",
+      "pass": true,
+      "detail": "OpenAI/Sora response status is completed."
+    },
+    {
+      "name": "pure_english_prompt",
+      "pass": true,
+      "detail": "Prompt explicitly requires English-only text and forbids Chinese or gibberish."
+    },
+    {
+      "name": "retention_story_structure",
+      "pass": true,
+      "detail": "The prompt has an opening trap, familiar pain, realization, three-part payoff, and loop ending."
+    },
+    {
+      "name": "rights_guardrails",
+      "pass": true,
+      "detail": "Prompt forbids public figures, copyrighted characters, logos, brand marks, and real platform UI."
+    },
+    {
+      "name": "human_visual_review",
+      "pass": false,
+      "severity": "warning",
+      "detail": "A human should watch the generated MP4 before any real upload because API-native text can still misspell words."
+    }
+  ],
+  "recommendations": [
+    "Watch the MP4 before uploading.",
+    "If the native English words are misspelled, retry with no generated text and add only a polished local title card."
+  ]
+}

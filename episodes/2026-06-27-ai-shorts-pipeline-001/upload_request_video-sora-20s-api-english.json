@@ -1,0 +1,28 @@
+{
+  "mode": "dry-run",
+  "endpoint": "https://www.googleapis.com/upload/youtube/v3/videos",
+  "part": "snippet,status",
+  "metadataPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\metadata_api_english.json",
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-06-27-ai-shorts-pipeline-001\\video-sora-20s-api-english.mp4",
+  "body": {
+    "snippet": {
+      "title": "The AI Shorts Trap: why volume does not pay #Shorts",
+      "description": "More AI videos will not save a weak hook.\nThis English Sora/API test is built around one idea: money follows retention, not volume.\n\nPrivate test upload first. Synthetic media disclosed.",
+      "tags": [
+        "AI Shorts",
+        "YouTube Shorts",
+        "creator economy",
+        "retention",
+        "Sora",
+        "AI video"
+      ],
+      "categoryId": "27"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  },
+  "note": "Set SHORTS_AGENT_DRY_RUN=false and YOUTUBE_ACCESS_TOKEN for a real upload."
+}

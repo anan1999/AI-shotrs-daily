@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-28T06:01:17.825Z",
+  "generatedAt": "2026-06-28T06:18:56.171Z",
   "channel": {
     "channelName": "Daily AI Shorts Lab",
     "language": "zh-TW",
@@ -60,17 +60,34 @@
       "sora": {
         "enabled": false,
         "kind": "paid-ai-video",
-        "description": "OpenAI Videos API / Sora 2 text-to-video generation. Default smoke test is a short vertical 8s render.",
+        "description": "OpenAI Videos API / Sora 2 text-to-video generation. Retention-first English creative test.",
         "endpoint": "https://api.openai.com/v1/videos",
         "model": "sora-2",
         "size": "720x1280",
-        "seconds": "8",
+        "seconds": "20",
         "promptLanguage": "en",
-        "textMode": "text-free-background",
-        "visualBrief": "An abstract AI-assisted daily video workflow: idea cards flow into a storyboard timeline, assets render as glowing thumbnails, a QA checklist passes, and a private upload review gate lights up.",
+        "textMode": "api-native-english",
+        "output": "video-sora-20s-api-english.mp4",
+        "responseName": "provider_response_sora_20s_api_english.json",
+        "promptOverride": [
+          "Create a {{duration}}-second vertical 9:16 YouTube Short in polished, high-retention English creator-economy style.",
+          "Goal: make a stranger stop scrolling and understand this idea without subtitles: most AI Shorts fail because they chase volume instead of retention.",
+          "Audience: English-speaking creators who want to make money from Shorts.",
+          "Tone: sharp, cinematic, a little dramatic, premium, not corporate, not a tutorial screen recording.",
+          "Story beats:",
+          "0-2 seconds: an intense close-up of a fictional creator about to swipe past a bland AI video, then a sudden freeze-frame moment. If text appears, use only large clear English words: AI SHORTS TRAP.",
+          "2-6 seconds: rapid montage of low-quality repetitive AI clips flooding a phone feed; the viewer swipes away instantly. Make it feel wasteful and painfully familiar.",
+          "6-10 seconds: the same creator sees a retention curve dropping fast, reacts with realization. Avoid any real platform logos or brand UI.",
+          "10-15 seconds: a high-energy visual transformation into three bold concepts: HOOK, PAYOFF, LOOP. These may appear as large clean English title cards, one at a time. No other readable text.",
+          "15-20 seconds: the creator replaces the generic clip with one polished short; the viewer stops, watches, and replays. End on a shot that visually loops back to the opening phone swipe.",
+          "Visual style: cinematic handheld macro shots, premium creator studio lighting, kinetic edits, shallow depth of field, glossy smartphone reflections, satisfying motion, modern but not sterile.",
+          "English-only text rule: if text appears, it must be large, short, spelled correctly, and limited to these exact phrases only: AI SHORTS TRAP, HOOK, PAYOFF, LOOP. No Chinese, no gibberish, no tiny UI text, no paragraphs, no captions, no subtitles.",
+          "Safety and rights: fictional people only, no public figures, no copyrighted characters, no logos, no brand marks, no real YouTube UI, no music references.",
+          "Make the final video feel like a finished viral Short, not a workflow demo."
+        ],
         "pollIntervalMs": 10000,
         "pollTimeoutMs": 1800000,
-        "estimatedCostUsd": 0.8,
+        "estimatedCostUsd": 2,
         "requires": [
           "OPENAI_API_KEY",
           "paid video generation approval"
@@ -105,7 +122,7 @@
     "retentionPassed": 1,
     "uploaded": 1,
     "privateUploads": 1,
-    "totalCostUsd": 3.6,
+    "totalCostUsd": 5.6,
     "tokenCostUsd": 0.001,
     "totalTokens": 50,
     "budgetLimitUsd": 20,
@@ -161,7 +178,7 @@
         "model": "sora-2",
         "seconds": "20",
         "size": "720x1280",
-        "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s.mp4"
+        "videoPath": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s-api-english.mp4"
       },
       "retention": {
         "status": "PASS",
@@ -169,8 +186,16 @@
         "gatePath": "episodes/2026-06-27-ai-shorts-pipeline-001/retention_gate_en_20s.json",
         "failed": []
       },
+      "apiReview": {
+        "status": "PASS_WITH_VISUAL_REVIEW_NEEDED",
+        "goal": "test whether API-native English video feels less rough than local overlay rendering",
+        "gatePath": "episodes/2026-06-27-ai-shorts-pipeline-001/api_english_review_gate_20s.json",
+        "warnings": [
+          "human_visual_review"
+        ]
+      },
       "cost": {
-        "totalUsd": 3.6,
+        "totalUsd": 5.6,
         "withinBudget": true,
         "entries": [
           {
@@ -211,6 +236,12 @@
             "provider": "local-powerpoint-com",
             "costUsd": 0,
             "note": "Rendered English retention overlays locally over the text-free Sora background."
+          },
+          {
+            "item": "sora-20s-api-native-english-generation",
+            "provider": "openai-sora-2",
+            "costUsd": 2,
+            "note": "Estimated cost for one 20-second 720x1280 API-native English creative test."
           }
         ]
       },
@@ -247,6 +278,13 @@
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-ai-preview.mp4",
             "sizeBytes": 1607919,
             "updatedAt": "2026-06-27T12:00:09.068Z",
+            "exists": true
+          },
+          {
+            "name": "video-sora-20s-api-english.mp4",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/video-sora-20s-api-english.mp4",
+            "sizeBytes": 10205026,
+            "updatedAt": "2026-06-28T06:14:31.956Z",
             "exists": true
           },
           {
@@ -291,6 +329,13 @@
             "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-ai-preview.json",
             "sizeBytes": 958,
             "updatedAt": "2026-06-27T15:00:41.998Z",
+            "exists": true
+          },
+          {
+            "name": "upload_request_video-sora-20s-api-english.json",
+            "path": "episodes/2026-06-27-ai-shorts-pipeline-001/upload_request_video-sora-20s-api-english.json",
+            "sizeBytes": 1205,
+            "updatedAt": "2026-06-28T06:16:00.206Z",
             "exists": true
           },
           {

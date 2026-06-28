@@ -1,0 +1,45 @@
+{
+  "title": "The AI Shorts Trap",
+  "targetDurationSeconds": 20,
+  "language": "en",
+  "format": "api-native-video",
+  "hook": "AI Shorts trap.",
+  "narrationSegments": [
+    {
+      "start": 0,
+      "end": 2,
+      "text": "AI Shorts trap.",
+      "visual": "A fictional creator almost swipes past a bland AI video, then the frame snaps into a warning moment."
+    },
+    {
+      "start": 2,
+      "end": 6,
+      "text": "More videos do not fix weak retention.",
+      "visual": "A fast montage of repetitive AI clips being ignored."
+    },
+    {
+      "start": 6,
+      "end": 10,
+      "text": "Money follows the moment people stop swiping.",
+      "visual": "The creator notices retention dropping and understands the problem."
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "text": "Hook fast. Pay off the promise. Loop the ending.",
+      "visual": "Three bold concepts appear as premium English title moments: HOOK, PAYOFF, LOOP."
+    },
+    {
+      "start": 15,
+      "end": 20,
+      "text": "Make one clip worth finishing before making ten more.",
+      "visual": "The clip becomes sharper, the viewer stops, watches, and replays; the ending loops visually to the opening."
+    }
+  ],
+  "cta": "Make one clip worth finishing before making ten more.",
+  "metadataFile": "metadata_api_english.json",
+  "sourceNotes": [
+    "Generated natively with Sora/OpenAI Videos API as a pure English creative test.",
+    "Prompt allows only minimal large English text: AI SHORTS TRAP, HOOK, PAYOFF, LOOP."
+  ]
+}
