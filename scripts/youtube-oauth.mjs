@@ -6,15 +6,17 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadDotEnv } from "../src/env.js";
-import { buildYoutubeAuthUrl, YOUTUBE_TOKEN_URL } from "../src/auth/youtube.js";
+import { buildYoutubeAuthUrl, YOUTUBE_CHANNEL_SCOPE, YOUTUBE_TOKEN_URL, YOUTUBE_UPLOAD_SCOPE } from "../src/auth/youtube.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 loadDotEnv();
+const args = parseArgs(process.argv.slice(2));
 
 const port = Number(process.env.YOUTUBE_OAUTH_PORT || 53682);
 const redirectUri = `http://127.0.0.1:${port}/oauth2callback`;
 const clientId = process.env.YOUTUBE_CLIENT_ID;
 const clientSecret = process.env.YOUTUBE_CLIENT_SECRET;
+const scope = resolveScope(args.scope || args.scopes || "upload");
 
 if (!clientId) {
   console.log(`Missing YouTube OAuth client config.
@@ -39,10 +41,11 @@ const authUrl = buildYoutubeAuthUrl({
   clientId,
   redirectUri,
   state,
-  codeChallenge: clientSecret ? undefined : codeChallenge
+  codeChallenge: clientSecret ? undefined : codeChallenge,
+  scope
 });
 
-console.log("Open this URL in your browser and approve YouTube upload access:");
+console.log(`Open this URL in your browser and approve YouTube access for scopes: ${scope}`);
 console.log(authUrl);
 console.log("");
 console.log(`Waiting for callback on ${redirectUri}`);
@@ -120,4 +123,23 @@ function base64Url(buffer) {
     .replaceAll("+", "-")
     .replaceAll("/", "_")
     .replaceAll("=", "");
+}
+
+function resolveScope(value) {
+  if (value === "channel") return `${YOUTUBE_UPLOAD_SCOPE} ${YOUTUBE_CHANNEL_SCOPE}`;
+  if (value === "upload") return YOUTUBE_UPLOAD_SCOPE;
+  return String(value).split(",").join(" ");
+}
+
+function parseArgs(argv) {
+  const parsed = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (!token.startsWith("--")) continue;
+    const key = token.slice(2);
+    const next = argv[index + 1];
+    parsed[key] = next && !next.startsWith("--") ? next : true;
+    if (parsed[key] === next) index += 1;
+  }
+  return parsed;
 }

@@ -1,0 +1,28 @@
+{
+  "status": "DRY_RUN",
+  "generatedAt": "2026-06-28T08:30:19.954Z",
+  "planPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\config\\youtube_channel_update_plan.json",
+  "bannerPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\assets\\channel\\ai-shorts-lab-banner-2560x1440.png",
+  "channel": {
+    "id": "UCWmB1JOII4PFM0bkF7OY3tw",
+    "currentTitle": "Andrew",
+    "requestedTitle": "AI Shorts Lab"
+  },
+  "banner": null,
+  "requestedBody": {
+    "id": "UCWmB1JOII4PFM0bkF7OY3tw",
+    "brandingSettings": {
+      "channel": {
+        "title": "AI Shorts Lab",
+        "description": "AI video experiments for creators who want stronger hooks, cleaner prompts, and better retention.\n\nWe test Sora, short-form formats, automation workflows, and creator monetization ideas in public. No guaranteed-income claims, no fake analytics, no lazy volume plays. Every video asks one question: would a real viewer finish this?\n\nSynthetic media disclosed.",
+        "keywords": "\"AI Shorts\" \"AI video\" \"Sora\" \"YouTube Shorts\" \"creator economy\" \"audience retention\" \"content strategy\"",
+        "defaultLanguage": "en"
+      },
+      "image": {
+        "bannerExternalUrl": "<banner-url-from-channelBanners.insert>"
+      }
+    }
+  },
+  "update": null,
+  "note": "Channel avatar and handle are not updated by this YouTube Data API script; use YouTube Studio if needed."
+}

@@ -1,4 +1,5 @@
 export const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+export const YOUTUBE_CHANNEL_SCOPE = "https://www.googleapis.com/auth/youtube";
 export const YOUTUBE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const YOUTUBE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 
@@ -42,12 +43,12 @@ export async function getYoutubeAccessToken(env = process.env) {
   return payload.access_token;
 }
 
-export function buildYoutubeAuthUrl({ clientId, redirectUri, state, codeChallenge }) {
+export function buildYoutubeAuthUrl({ clientId, redirectUri, state, codeChallenge, scope = YOUTUBE_UPLOAD_SCOPE }) {
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
     response_type: "code",
-    scope: YOUTUBE_UPLOAD_SCOPE,
+    scope,
     access_type: "offline",
     prompt: "consent",
     include_granted_scopes: "true",
