@@ -1,0 +1,32 @@
+{
+  "mode": "dry-run",
+  "endpoint": "https://www.googleapis.com/upload/youtube/v3/videos",
+  "part": "snippet,status",
+  "metadataPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\metadata.json",
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video.mp4",
+  "body": {
+    "snippet": {
+      "title": "The AI Shorts Test: Would a Stranger Finish This?",
+      "description": "A simple retention test for AI Shorts: your hook borrows attention, your payoff repays it, and your loop gives viewers a reason to replay. Built for creators testing AI video with human review, not lazy automation.\n\nHook. Payoff. Loop.",
+      "tags": [
+        "AI Shorts",
+        "AI video",
+        "short form video",
+        "YouTube Shorts",
+        "creator tips",
+        "retention",
+        "video hooks",
+        "content strategy",
+        "Sora prompts",
+        "AI creators"
+      ],
+      "categoryId": "27"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  },
+  "note": "Set SHORTS_AGENT_DRY_RUN=false and YOUTUBE_ACCESS_TOKEN for a real upload."
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Expensive AI Video Can Still Be Boring",
+  "targetDurationSeconds": 20,
+  "hook": "Expensive AI visuals do not fix a boring idea.",
+  "narrationSegments": [
+    {
+      "start": 0,
+      "end": 3,
+      "text": "Expensive AI visuals do not fix a boring idea.",
+      "visual": "Premium futuristic scene, but the viewer is ready to swipe."
+    },
+    {
+      "start": 3,
+      "end": 7,
+      "text": "The tool can make it shiny. It cannot make people care.",
+      "visual": "The image becomes more intense while the viewer stays bored."
+    },
+    {
+      "start": 7,
+      "end": 11,
+      "text": "What stops the scroll is tension: a risk, a choice, a consequence.",
+      "visual": "Cut to a simple desk, sticky note, timer, and creator under a lamp."
+    },
+    {
+      "start": 11,
+      "end": 16,
+      "text": "Add the story first. Then let AI make it beautiful.",
+      "visual": "The simple story becomes cinematic."
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "text": "Better tools amplify the idea. They do not replace it.",
+      "visual": "Loop back to the first swipe moment with a stronger reason to watch."
+    }
+  ],
+  "cta": "Follow for AI video tests that judge the idea before the tool.",
+  "metadata": {
+    "title": "Expensive AI Video Can Still Be Boring #Shorts",
+    "description": "Better AI tools can make a video look expensive. They cannot make a boring idea feel worth watching.\n\nThis short tests a simple rule for creators: build the tension first, then let AI amplify it.\n\nSynthetic media disclosed.",
+    "tags": [
+      "AI video",
+      "Sora",
+      "YouTube Shorts",
+      "creator economy",
+      "storytelling",
+      "content strategy",
+      "AI creators",
+      "short form video"
+    ],
+    "privacyStatus": "private",
+    "containsSyntheticMedia": true,
+    "madeForKids": false
+  },
+  "sourceNotes": [
+    "Creative claim only: the video argues that stronger story tension improves watchability.",
+    "No income guarantee, no factual performance claim, and no real analytics are shown."
+  ]
+}

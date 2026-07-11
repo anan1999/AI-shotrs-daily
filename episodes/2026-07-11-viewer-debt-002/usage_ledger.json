@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-07-11T07:57:50.460Z",
+  "currency": "USD",
+  "totalTokens": 2542,
+  "totalCostUsd": 0.0558,
+  "entries": [
+    {
+      "recordedAt": "2026-07-11T07:57:50.329Z",
+      "provider": "openai",
+      "source": "drafter",
+      "model": "gpt-5.5",
+      "responseId": "resp_0901139c9cbe62dc006a51f7663d048199a3271adee7cbef2e",
+      "episodeDir": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002",
+      "usage": {
+        "inputTokens": 818,
+        "cachedInputTokens": 0,
+        "outputTokens": 1724,
+        "totalTokens": 2542
+      },
+      "costUsd": 0.0558,
+      "metadata": {}
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-06-28T05:18:39.482Z",
+  "generatedAt": "2026-07-11T07:57:50.379Z",
   "currency": "USD",
-  "totalTokens": 50,
-  "totalCostUsd": 0.001,
+  "totalTokens": 3602,
+  "totalCostUsd": 0.0712,
   "entries": [
     {
       "recordedAt": "2026-06-28T05:18:39.479Z",
@@ -21,6 +21,38 @@
       "metadata": {
         "purpose": "dashboard connectivity smoke test"
       }
+    },
+    {
+      "recordedAt": "2026-07-11T07:57:25.921Z",
+      "provider": "openai",
+      "source": "planner",
+      "model": "gpt-5.5",
+      "responseId": "resp_0db53bd82b4ea25d006a51f75daf18819aa9cdb4b8292c6193",
+      "episodeDir": null,
+      "usage": {
+        "inputTokens": 636,
+        "cachedInputTokens": 0,
+        "outputTokens": 374,
+        "totalTokens": 1010
+      },
+      "costUsd": 0.0144,
+      "metadata": {}
+    },
+    {
+      "recordedAt": "2026-07-11T07:57:50.329Z",
+      "provider": "openai",
+      "source": "drafter",
+      "model": "gpt-5.5",
+      "responseId": "resp_0901139c9cbe62dc006a51f7663d048199a3271adee7cbef2e",
+      "episodeDir": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002",
+      "usage": {
+        "inputTokens": 818,
+        "cachedInputTokens": 0,
+        "outputTokens": 1724,
+        "totalTokens": 2542
+      },
+      "costUsd": 0.0558,
+      "metadata": {}
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "provider": "sora",
+  "stage": "completed",
+  "status": 200,
+  "ok": true,
+  "response": {
+    "id": "video_6a51f9964d188190b12ad11e10314a68011d884411b2981b",
+    "object": "video",
+    "created_at": 1783757206,
+    "status": "completed",
+    "completed_at": 1783757482,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": 1783930282,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 100,
+    "prompt": "Create a 20-second vertical 9:16 YouTube Short that feels like a cinematic micro-story, not a tutorial, not a workflow demo, and not a dashboard.\r\nCore idea: AI video can look expensive and still be boring if the idea has no human tension.\r\nAudience: English-speaking creators who are tempted to buy better AI tools before fixing the story.\r\nTone: cinematic, funny in a dry way, emotionally clear, premium, fast, memorable, with a visual punchline.\r\nStory beats:\r\n0-3 seconds: an ultra-premium AI-generated looking scene appears: glossy futuristic city, dramatic lighting, beautiful camera movement. A bored viewer's thumb hovers over a phone.\r\n3-6 seconds: the expensive-looking scene keeps getting more visually intense, but the viewer is clearly still bored. Their face says: why should I care?\r\n6-10 seconds: hard cut to a simple human problem: a creator staring at one blank sticky note under a desk lamp. The scene is quieter but suddenly more interesting.\r\n10-14 seconds: the sticky note becomes a concrete mini-story: a timer, a risk, a choice, and a tiny consequence. Use objects and faces, not text-heavy UI.\r\n14-18 seconds: the same viewer stops swiping because the simple story now has tension. The premium visuals return, but now they support the story instead of replacing it.\r\n18-20 seconds: visual punchline: the flashy empty city collapses into one small glowing sticky note, looping back to the blank note shot.\r\nVisual style: premium macro phone cinematography mixed with cinematic creator studio scenes, warm desk lamp contrast, glossy futuristic imagery used sparingly, expressive faces, satisfying edits, high production value.\r\nEnglish-only text rule: avoid readable text where possible. If text appears, it must be large, short, spelled correctly, and limited to these exact phrases only: BORING, STORY, TENSION. No Chinese, no gibberish, no tiny UI text, no paragraphs, no captions, no subtitles.\r\nSafety and rights: fictional people only, no public figures, no copyrighted characters, no logos, no brand marks, no real YouTube UI, no music references.\r\nMake the final video feel watchable even with sound off.",
+    "remixed_from_video_id": null,
+    "seconds": "20",
+    "size": "720x1280"
+  },
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video-sora-20s-expensive-boring.mp4"
+}

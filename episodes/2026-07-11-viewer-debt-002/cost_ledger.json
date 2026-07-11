@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-07-11T08:15:00.000Z",
+  "currency": "USD",
+  "totalUsd": 4,
+  "withinBudget": true,
+  "entries": [
+    {
+      "item": "sora-20s-viewer-debt-generation",
+      "provider": "openai-sora-2",
+      "costUsd": 2,
+      "note": "Estimated cost for one 20-second 720x1280 Sora 2 generation that was superseded by a different-content request."
+    },
+    {
+      "item": "sora-20s-expensive-boring-generation",
+      "provider": "openai-sora-2",
+      "costUsd": 2,
+      "note": "Estimated cost for the selected 20-second 720x1280 Sora 2 generation."
+    }
+  ]
+}

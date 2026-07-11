@@ -32,6 +32,7 @@
     "provider:did": "node src/cli.js provider-dry-run --provider d-id",
     "provider:sora": "node src/cli.js provider-dry-run --provider sora",
     "sora:generate": "node src/cli.js provider-generate --provider sora",
+    "sora:resume": "node scripts/resume-sora-video.mjs",
     "provider:generate": "node src/cli.js provider-generate",
     "codex:daily": "node src/cli.js daily --dry-run && node src/cli.js report && node src/cli.js doctor",
     "smoke": "node src/cli.js daily --date 2026-06-27 --dry-run"

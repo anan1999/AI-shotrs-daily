@@ -14,20 +14,22 @@ export async function completeJson({ system, user, temperature = 0.4, source = "
   if (!hasOpenAiConfig()) return null;
 
   const model = openAiModel();
+  const body = {
+    model,
+    input: [
+      { role: "system", content: system },
+      { role: "user", content: user }
+    ]
+  };
+  if (!/^gpt-5/i.test(model)) body.temperature = temperature;
+
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${process.env.OPENAI_API_KEY}`
     },
-    body: JSON.stringify({
-      model,
-      temperature,
-      input: [
-        { role: "system", content: system },
-        { role: "user", content: user }
-      ]
-    })
+    body: JSON.stringify(body)
   });
 
   if (!response.ok) {

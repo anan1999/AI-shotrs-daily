@@ -1,0 +1,39 @@
+{
+  "provider": "sora",
+  "stage": "completed",
+  "create": {
+    "id": "video_6a51f8452fd4819094db8b7333d1f32a01a1863b6ead9fec",
+    "object": "video",
+    "created_at": 1783756869,
+    "status": "queued",
+    "completed_at": null,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": null,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 0,
+    "prompt": "Create a 20-second vertical 9:16 YouTube Short that feels like a finished premium creator-economy ad, not a tutorial and not a workflow demo.\r\nCore idea: attention is borrowed money. A weak AI Short goes into viewer debt. A strong Short repays attention with a fast payoff and earns a replay.\r\nAudience: English-speaking creators who want to make money from Shorts and are tired of low-quality AI slop.\r\nTone: cinematic, tense, sharp, emotionally legible, premium, slightly dramatic, fast but not chaotic.\r\nStory beats:\r\n0-2 seconds: a fictional creator stares at a phone as a bland AI clip is about to be swiped away. A visual shock moment freezes the thumb mid-swipe.\r\n2-5 seconds: coins, watch-time bars, and attention fragments drain away from the screen like leaking energy. It should feel like losing money because viewers leave.\r\n5-9 seconds: the same creator cuts the generic clip apart into three bold cinematic pieces: hook, payoff, loop. No real platform UI or logos.\r\n9-14 seconds: a polished short is rebuilt: a fast opening image, an obvious payoff, and a visual ending that matches the first frame.\r\n14-18 seconds: a viewer stops scrolling, leans in, watches to the end, then the screen visually snaps back to the opening swipe position.\r\n18-20 seconds: satisfying loop back to the first shot, designed so the video can replay seamlessly.\r\nVisual style: premium macro phone cinematography, creator studio lighting, kinetic transitions, shallow depth of field, crisp objects, high contrast, glossy reflections, commercial-quality pacing.\r\nEnglish-only text rule: avoid readable text where possible. If text appears, it must be large, short, spelled correctly, and limited to these exact phrases only: VIEWER DEBT, HOOK, PAYOFF, LOOP. No Chinese, no gibberish, no tiny UI text, no paragraphs, no captions, no subtitles.\r\nSafety and rights: fictional people only, no public figures, no copyrighted characters, no logos, no brand marks, no real YouTube UI, no music references.\r\nMake the final video feel watchable even with sound off.",
+    "remixed_from_video_id": null,
+    "seconds": "20",
+    "size": "720x1280"
+  },
+  "response": {
+    "id": "video_6a51f8452fd4819094db8b7333d1f32a01a1863b6ead9fec",
+    "object": "video",
+    "created_at": 1783756869,
+    "status": "completed",
+    "completed_at": 1783757143,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": 1783929943,
+    "extended_from_video_id": null,
+    "model": "sora-2",
+    "progress": 100,
+    "prompt": "Create a 20-second vertical 9:16 YouTube Short that feels like a finished premium creator-economy ad, not a tutorial and not a workflow demo.\r\nCore idea: attention is borrowed money. A weak AI Short goes into viewer debt. A strong Short repays attention with a fast payoff and earns a replay.\r\nAudience: English-speaking creators who want to make money from Shorts and are tired of low-quality AI slop.\r\nTone: cinematic, tense, sharp, emotionally legible, premium, slightly dramatic, fast but not chaotic.\r\nStory beats:\r\n0-2 seconds: a fictional creator stares at a phone as a bland AI clip is about to be swiped away. A visual shock moment freezes the thumb mid-swipe.\r\n2-5 seconds: coins, watch-time bars, and attention fragments drain away from the screen like leaking energy. It should feel like losing money because viewers leave.\r\n5-9 seconds: the same creator cuts the generic clip apart into three bold cinematic pieces: hook, payoff, loop. No real platform UI or logos.\r\n9-14 seconds: a polished short is rebuilt: a fast opening image, an obvious payoff, and a visual ending that matches the first frame.\r\n14-18 seconds: a viewer stops scrolling, leans in, watches to the end, then the screen visually snaps back to the opening swipe position.\r\n18-20 seconds: satisfying loop back to the first shot, designed so the video can replay seamlessly.\r\nVisual style: premium macro phone cinematography, creator studio lighting, kinetic transitions, shallow depth of field, crisp objects, high contrast, glossy reflections, commercial-quality pacing.\r\nEnglish-only text rule: avoid readable text where possible. If text appears, it must be large, short, spelled correctly, and limited to these exact phrases only: VIEWER DEBT, HOOK, PAYOFF, LOOP. No Chinese, no gibberish, no tiny UI text, no paragraphs, no captions, no subtitles.\r\nSafety and rights: fictional people only, no public figures, no copyrighted characters, no logos, no brand marks, no real YouTube UI, no music references.\r\nMake the final video feel watchable even with sound off.",
+    "remixed_from_video_id": null,
+    "seconds": "20",
+    "size": "720x1280"
+  },
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video-sora-20s-viewer-debt.mp4"
+}

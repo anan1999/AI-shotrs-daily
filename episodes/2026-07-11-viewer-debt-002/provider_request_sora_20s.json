@@ -1,0 +1,15 @@
+{
+  "mode": "dry-run",
+  "provider": "sora",
+  "endpoint": "https://api.openai.com/v1/videos",
+  "note": "Official OpenAI Videos API create request. Sora is generating the full English creative test natively.",
+  "headers": {
+    "authorization": "Bearer ${OPENAI_API_KEY}"
+  },
+  "body": {
+    "model": "sora-2",
+    "prompt": "Create a 20-second vertical 9:16 YouTube Short that feels like a cinematic micro-story, not a tutorial, not a workflow demo, and not a dashboard.\nCore idea: AI video can look expensive and still be boring if the idea has no human tension.\nAudience: English-speaking creators who are tempted to buy better AI tools before fixing the story.\nTone: cinematic, funny in a dry way, emotionally clear, premium, fast, memorable, with a visual punchline.\nStory beats:\n0-3 seconds: an ultra-premium AI-generated looking scene appears: glossy futuristic city, dramatic lighting, beautiful camera movement. A bored viewer's thumb hovers over a phone.\n3-6 seconds: the expensive-looking scene keeps getting more visually intense, but the viewer is clearly still bored. Their face says: why should I care?\n6-10 seconds: hard cut to a simple human problem: a creator staring at one blank sticky note under a desk lamp. The scene is quieter but suddenly more interesting.\n10-14 seconds: the sticky note becomes a concrete mini-story: a timer, a risk, a choice, and a tiny consequence. Use objects and faces, not text-heavy UI.\n14-18 seconds: the same viewer stops swiping because the simple story now has tension. The premium visuals return, but now they support the story instead of replacing it.\n18-20 seconds: visual punchline: the flashy empty city collapses into one small glowing sticky note, looping back to the blank note shot.\nVisual style: premium macro phone cinematography mixed with cinematic creator studio scenes, warm desk lamp contrast, glossy futuristic imagery used sparingly, expressive faces, satisfying edits, high production value.\nEnglish-only text rule: avoid readable text where possible. If text appears, it must be large, short, spelled correctly, and limited to these exact phrases only: BORING, STORY, TENSION. No Chinese, no gibberish, no tiny UI text, no paragraphs, no captions, no subtitles.\nSafety and rights: fictional people only, no public figures, no copyrighted characters, no logos, no brand marks, no real YouTube UI, no music references.\nMake the final video feel watchable even with sound off.",
+    "size": "720x1280",
+    "seconds": "20"
+  }
+}

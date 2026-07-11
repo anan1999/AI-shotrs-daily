@@ -1,25 +1,25 @@
 [
   {
-    "id": "ai-shorts-pipeline-001",
-    "title": "每天自動做一支 Shorts，先不要急著全自動公開",
-    "pillar": "短影音自動化",
-    "angle": "把自動化拆成企劃、製作、QA、上傳草稿四段，避免機器亂發片。",
+    "id": "viewer-debt-002",
+    "title": "The 20-second AI Shorts test: would a stranger finish this?",
+    "pillar": "Hook and retention tests",
+    "angle": "Frame every AI Short as a debt to the viewer: the hook borrows attention, the payoff repays it, and the loop earns a replay.",
     "priority": 5,
     "source": "seed"
   },
   {
-    "id": "prompt-to-video-002",
-    "title": "一個好 Shorts prompt 應該輸出哪些東西",
-    "pillar": "AI 工作流",
-    "angle": "不要只叫 AI 寫文案，要一次拿到 hook、分鏡、字幕、metadata 和 QA 清單。",
+    "id": "prompt-to-video-003",
+    "title": "One Sora prompt is not a content strategy",
+    "pillar": "Sora and AI video prompts",
+    "angle": "Show why prompts need a retention plan, visual constraints, and post-production text control before upload.",
     "priority": 4,
     "source": "seed"
   },
   {
-    "id": "creator-safety-003",
-    "title": "AI 產片最容易踩的三個坑",
-    "pillar": "避坑與安全",
-    "angle": "版權、事實、過度自動公開，是新手最容易忽略的三件事。",
+    "id": "creator-money-004",
+    "title": "AI creators do not get paid for output; they get paid for finished attention",
+    "pillar": "Creator monetization systems",
+    "angle": "A direct, skeptical take on why volume-only automation feels cheap and how a tighter hook/payoff/loop system feels more watchable.",
     "priority": 4,
     "source": "seed"
   }

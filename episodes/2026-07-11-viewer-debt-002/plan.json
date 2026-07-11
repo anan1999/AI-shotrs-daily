@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "id": "viewer-debt-002",
+      "title": "The 20-second AI Shorts test: would a stranger finish this?",
+      "reason": "Best fit for the channel’s core promise: retention over volume. It gives creators a simple mental model—hook borrows attention, payoff repays it, loop earns replay—and can be explained cleanly in 20 seconds.",
+      "risk": "low"
+    },
+    {
+      "id": "prompt-to-video-003",
+      "title": "One Sora prompt is not a content strategy",
+      "reason": "Timely and aligned with AI video experimentation, especially as creators test prompt-to-video workflows. Strong skeptical angle, but it may need more nuance than a 20-second Short can comfortably hold.",
+      "risk": "low"
+    },
+    {
+      "id": "creator-money-004",
+      "title": "AI creators do not get paid for output; they get paid for finished attention",
+      "reason": "Strong contrarian monetization frame that matches the brand voice. However, it touches earnings and monetization, so it should avoid any implication of guaranteed revenue.",
+      "risk": "medium"
+    }
+  ],
+  "chosen": {
+    "id": "viewer-debt-002",
+    "title": "The 20-second AI Shorts test: would a stranger finish this?",
+    "pillar": "Hook and retention tests",
+    "angle": "Frame every AI Short as a debt to the viewer: the hook borrows attention, the payoff repays it, and the loop earns a replay.",
+    "reason": "This is the strongest topic for today because it is practical, safe, memorable, and highly aligned with the channel tagline: Hook. Payoff. Loop. It can become a clean 20-second draft with one idea, one concrete example, and a crisp CTA without relying on hype, income claims, or tool-specific assumptions."
+  },
+  "date": "2026-07-11",
+  "episodeDir": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002",
+  "generatedBy": "openai"
+}

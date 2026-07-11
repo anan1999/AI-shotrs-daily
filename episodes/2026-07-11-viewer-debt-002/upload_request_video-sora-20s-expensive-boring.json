@@ -1,0 +1,30 @@
+{
+  "mode": "dry-run",
+  "endpoint": "https://www.googleapis.com/upload/youtube/v3/videos",
+  "part": "snippet,status",
+  "metadataPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\metadata_expensive_boring.json",
+  "videoPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video-sora-20s-expensive-boring.mp4",
+  "body": {
+    "snippet": {
+      "title": "Expensive AI Video Can Still Be Boring #Shorts",
+      "description": "Better AI tools can make a video look expensive. They cannot make a boring idea feel worth watching.\n\nThis short tests a simple rule for creators: build the tension first, then let AI amplify it.\n\nSynthetic media disclosed.",
+      "tags": [
+        "AI video",
+        "Sora",
+        "YouTube Shorts",
+        "creator economy",
+        "storytelling",
+        "content strategy",
+        "AI creators",
+        "short form video"
+      ],
+      "categoryId": "27"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  },
+  "note": "Set SHORTS_AGENT_DRY_RUN=false and YOUTUBE_ACCESS_TOKEN for a real upload."
+}

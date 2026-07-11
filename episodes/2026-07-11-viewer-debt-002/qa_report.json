@@ -1,0 +1,108 @@
+{
+  "status": "PASS_WITH_WARNINGS",
+  "generatedAt": "2026-07-11T07:57:52.964Z",
+  "checks": [
+    {
+      "name": "duration",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "targetDurationSeconds": 45,
+        "maxDurationSeconds": 60
+      }
+    },
+    {
+      "name": "has_hook",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "hook": "Before you post an AI Short, ask one brutal question: would a stranger finish this?"
+      }
+    },
+    {
+      "name": "has_captions",
+      "pass": true,
+      "severity": "error",
+      "details": {}
+    },
+    {
+      "name": "metadata_privacy",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "privacyStatus": "private"
+      }
+    },
+    {
+      "name": "synthetic_media_disclosure",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "configuredSyntheticMedia": true,
+        "metadataContainsSyntheticMedia": true
+      }
+    },
+    {
+      "name": "asset_rights_notes",
+      "pass": true,
+      "severity": "error",
+      "details": {
+        "assets": [
+          {
+            "type": "generated-image",
+            "promptOrQuery": "Vertical 9:16 cinematic phone screen in a dark studio, paused short-form video interface without real platform logos, glowing timestamp 0:02, high contrast, clean futuristic style",
+            "rightsNote": "AI-generated original asset. Avoid platform logos, copyrighted UI, brand marks, and public figure likenesses."
+          },
+          {
+            "type": "generated-image",
+            "promptOrQuery": "Abstract AI video montage: neon robot silhouette, surreal city lights, generative particles, intentionally chaotic composition, no recognizable characters or brands",
+            "rightsNote": "AI-generated original asset. No copyrighted characters, trademarks, or identifiable people."
+          },
+          {
+            "type": "generated-image",
+            "promptOrQuery": "Minimal cinematic metaphor of a glowing coin labeled ATTENTION being handed from a viewer silhouette to a creator silhouette, dark background, 9:16",
+            "rightsNote": "AI-generated original asset. Use generic silhouettes only."
+          },
+          {
+            "type": "generated-image",
+            "promptOrQuery": "Four clean floating cards in a futuristic editing room, labeled ANSWER, TWIST, REVEAL, USEFUL IDEA, sharp typography, vertical 9:16",
+            "rightsNote": "AI-generated original asset. Text should be reviewed manually for accuracy."
+          },
+          {
+            "type": "sfx",
+            "promptOrQuery": "Short cinematic whoosh hits for text transitions, subtle digital clicks, no copyrighted samples",
+            "rightsNote": "Use royalty-free or self-generated sound effects with commercial usage rights confirmed."
+          },
+          {
+            "type": "music",
+            "promptOrQuery": "Minimal dark electronic pulse, cinematic but not overpowering, 45 seconds, loop-friendly",
+            "rightsNote": "Use licensed royalty-free music or an original generated track cleared for YouTube use."
+          }
+        ]
+      }
+    },
+    {
+      "name": "video_file_present",
+      "pass": false,
+      "severity": "warning",
+      "details": {
+        "expected": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video.mp4",
+        "severity": "warning"
+      }
+    },
+    {
+      "name": "retention_gate",
+      "pass": false,
+      "severity": "warning",
+      "details": {
+        "status": "MISSING",
+        "gatePath": null,
+        "severity": "warning"
+      }
+    }
+  ],
+  "nextActions": [
+    "Render video.mp4 before a real YouTube upload. Storyboard output is ready for review.",
+    "Run `npm.cmd run retention:gate` before upload."
+  ]
+}

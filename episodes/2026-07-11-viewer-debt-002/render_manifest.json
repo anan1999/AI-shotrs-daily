@@ -1,0 +1,54 @@
+{
+  "status": "storyboard-only",
+  "reason": "No renderer is bundled in the MVP. Add ffmpeg/MoviePy/Remotion/HeyGen/D-ID here later.",
+  "expectedOutput": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\episodes\\2026-07-11-viewer-debt-002\\video.mp4",
+  "format": {
+    "resolution": "1080x1920",
+    "aspectRatio": "9:16",
+    "maxDurationSeconds": 180
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 5,
+      "narration": "Before you post an AI Short, ask one brutal question: would a stranger finish this?",
+      "visual": "Fast cinematic close-up of a phone screen with an unfinished short paused at 0:02. Big text: “WOULD THEY FINISH?”"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "narration": "Most AI videos fail because they look interesting… but they owe the viewer nothing.",
+      "visual": "AI-generated abstract clips rapidly switching: robot face, glowing city, random explosion. Then a red stamp: “NO PAYOFF.”"
+    },
+    {
+      "start": 10,
+      "end": 16,
+      "narration": "Think of the hook as debt. You borrow attention in the first second.",
+      "visual": "Visual metaphor: a hand takes a glowing coin labeled “ATTENTION” from a viewer silhouette."
+    },
+    {
+      "start": 16,
+      "end": 24,
+      "narration": "Then the payoff has to repay it. Not with more visuals. With a clear answer, twist, reveal, or useful idea.",
+      "visual": "Four clean cards animate in: “ANSWER,” “TWIST,” “REVEAL,” “USEFUL IDEA.”"
+    },
+    {
+      "start": 24,
+      "end": 31,
+      "narration": "Bad hook: “AI video is crazy now.” Better hook: “This AI clip has one problem most creators miss.”",
+      "visual": "Split screen. Left side blurry generic AI montage. Right side sharp frame with a highlighted flaw circled."
+    },
+    {
+      "start": 31,
+      "end": 38,
+      "narration": "Now the viewer has a reason to stay: they want to know the problem.",
+      "visual": "Retention-style line animates forward, not as real analytics, but as a simple stylized curiosity path."
+    },
+    {
+      "start": 38,
+      "end": 45,
+      "narration": "Hook borrows attention. Payoff repays it. Loop earns the replay. Follow for AI video tests built for retention, not volume.",
+      "visual": "Three bold words stack vertically: “HOOK. PAYOFF. LOOP.” End card with handle: “AI Shorts Lab.”"
+    }
+  ]
+}
