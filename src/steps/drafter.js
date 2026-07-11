@@ -3,18 +3,19 @@ import { completeJson } from "../llm.js";
 import { projectRoot, readJson, writeJson } from "../utils.js";
 
 const TARGET_DURATION_SECONDS = 20;
-const MAX_DURATION_SECONDS = 25;
+const MAX_DURATION_SECONDS = 30;
 
-export async function draftEpisode({ episodeDir }) {
+export async function draftEpisode({ episodeDir, durationSeconds }) {
   const config = await readJson(path.join(projectRoot, "config/channel.json"));
   const plan = await readJson(path.join(episodeDir, "plan.json"));
-  const fallback = fallbackDraft({ config, plan });
+  const targetDurationSeconds = resolveDuration(durationSeconds, config);
+  const fallback = fallbackDraft({ config, plan, targetDurationSeconds });
   const llmDraft = await completeJson({
     source: "drafter",
     episodeDir,
     system: "You are an elite English YouTube Shorts story editor. Return valid JSON only.",
     user: JSON.stringify({
-      task: "Write one 18-22 second, sound-off-friendly YouTube Short. Make a cinematic micro-story, not a listicle or generic tutorial.",
+      task: `Write one ${targetDurationSeconds}-second, sound-off-friendly YouTube Short. Make a cinematic micro-story, not a listicle or generic tutorial.`,
       channel: config,
       plan,
       creativeRules: [
@@ -22,24 +23,29 @@ export async function draftEpisode({ episodeDir }) {
         "Open with one specific, contrarian promise in the first 2 seconds.",
         "Create tension with a risk, choice, or consequence by second 6.",
         "Deliver one concrete payoff before second 17, then loop back to the opening.",
+        targetDurationSeconds === 30
+          ? "Use the extra time for one concrete example, reversal, or proof beat between tension and payoff."
+          : "Stay with one idea and remove any beat that does not advance the story.",
         "Keep each narration beat concise and speakable. Avoid filler, unsupported performance claims, and income guarantees.",
         "Use text-free visual directions. Captions and overlays are added locally after generation.",
         "Keep privacyStatus private or unlisted."
       ],
-      outputSchema: draftSchema()
+      outputSchema: draftSchema(targetDurationSeconds)
     })
   });
 
-  const draft = isUsableDraft(llmDraft) ? normalizeDraft(llmDraft, config) : fallback;
+  const draft = isUsableDraft(llmDraft, targetDurationSeconds)
+    ? normalizeDraft(llmDraft, config, targetDurationSeconds)
+    : fallback;
   await writeJson(path.join(episodeDir, "script.json"), draft);
   await writeJson(path.join(episodeDir, "metadata.json"), draft.metadata);
   return draft;
 }
 
-function draftSchema() {
+function draftSchema(targetDurationSeconds) {
   return {
     title: "string, <= 60 characters before #Shorts",
-    targetDurationSeconds: 20,
+    targetDurationSeconds,
     hook: "first spoken sentence, <= 12 words",
     narrationSegments: [
       { start: 0, end: 2, text: "hook", visual: "text-free visual" },
@@ -69,17 +75,17 @@ function draftSchema() {
   };
 }
 
-function isUsableDraft(draft) {
+function isUsableDraft(draft, targetDurationSeconds) {
   if (!draft || typeof draft !== "object") return false;
   if (!isEnglish(draft.title) || !isEnglish(draft.hook)) return false;
   if (!Array.isArray(draft.narrationSegments) || draft.narrationSegments.length < 4 || draft.narrationSegments.length > 6) return false;
-  if (Number(draft.targetDurationSeconds) < 15 || Number(draft.targetDurationSeconds) > MAX_DURATION_SECONDS) return false;
+  if (Number(draft.targetDurationSeconds) !== targetDurationSeconds) return false;
   const segments = draft.narrationSegments;
-  if (Number(segments[0]?.start) !== 0 || Number(segments.at(-1)?.end) > MAX_DURATION_SECONDS) return false;
+  if (Number(segments[0]?.start) !== 0 || Number(segments.at(-1)?.end) !== targetDurationSeconds) return false;
   return segments.every((segment) => isEnglish(segment.text) && wordCount(segment.text) <= 18);
 }
 
-function normalizeDraft(draft, config) {
+function normalizeDraft(draft, config, targetDurationSeconds) {
   const segments = draft.narrationSegments.map((segment) => ({
     start: Number(segment.start),
     end: Number(segment.end),
@@ -89,7 +95,7 @@ function normalizeDraft(draft, config) {
   return {
     ...draft,
     title: String(draft.title).trim(),
-    targetDurationSeconds: Math.min(MAX_DURATION_SECONDS, Math.max(15, Number(draft.targetDurationSeconds) || TARGET_DURATION_SECONDS)),
+    targetDurationSeconds,
     hook: segments[0].text,
     narrationSegments: segments,
     retention: normalizeRetention(draft.retention, segments),
@@ -110,7 +116,7 @@ function normalizeDraft(draft, config) {
   };
 }
 
-function fallbackDraft({ config, plan }) {
+function fallbackDraft({ config, plan, targetDurationSeconds }) {
   const title = String(plan.chosen?.title || "Expensive AI Video Can Still Be Boring");
   const isPromptTopic = /prompt|sora/i.test(title);
   const isMoneyTopic = /money|paid|earn/i.test(title);
@@ -118,7 +124,8 @@ function fallbackDraft({ config, plan }) {
     ? {
         title: "A Sora Prompt Is Not a Story",
         description: "A stronger prompt can improve an image. A story gives the image a reason to stay.",
-        overlayBeats: ["PRETTY IS NOT ENOUGH", "GIVE IT A PROBLEM", "PROMPT LAST"],
+          overlayBeats: ["PRETTY IS NOT ENOUGH", "GIVE IT A PROBLEM", "PROMPT LAST"],
+          proof: "A beautiful shot matters more once it changes the outcome.",
         segments: [
           [0, 2, "A Sora prompt is not a story.", "A gorgeous text-free AI landscape freezes mid-motion."],
           [2, 6, "Pretty footage still loses when nothing is at risk.", "A viewer's thumb hovers, ready to swipe."],
@@ -132,6 +139,7 @@ function fallbackDraft({ config, plan }) {
           title: "More AI Videos Is Not the Goal",
           description: "Making more clips is easy. Making one worth finishing is the creative work.",
           overlayBeats: ["OUTPUT IS NOT ATTENTION", "MAKE ONE PROMISE", "PAY IT OFF"],
+          proof: "One clear reveal is easier to remember than five empty clips.",
           segments: [
             [0, 2, "More AI videos is not the goal.", "A rapid stack of anonymous video cards fills the screen."],
             [2, 6, "Volume feels productive until everyone swipes away.", "The cards blur past a bored viewer."],
@@ -144,6 +152,7 @@ function fallbackDraft({ config, plan }) {
           title: "Expensive AI Video Can Still Be Boring",
           description: "Better AI tools can make a video look expensive. They cannot make an empty idea worth finishing.",
           overlayBeats: ["BEAUTIFUL. STILL BORING.", "ADD TENSION", "THEN MAKE IT BEAUTIFUL"],
+          proof: "The image becomes memorable only after the choice has consequences.",
           segments: [
             [0, 2, "Beautiful AI video can still be boring.", "A premium text-free futuristic scene begins with a viewer ready to swipe."],
             [2, 6, "The tool makes it shiny. It cannot make people care.", "The scene becomes grander while the viewer stays unmoved."],
@@ -152,10 +161,10 @@ function fallbackDraft({ config, plan }) {
             [16, 20, "Better tools amplify the idea. They do not replace it.", "Loop back to the first swipe, now with a reason to stay."]
           ]
         };
-  const segments = concept.segments.map(([start, end, text, visual]) => ({ start, end, text, visual }));
+  const segments = buildSegments(concept, targetDurationSeconds);
   return {
     title: concept.title,
-    targetDurationSeconds: TARGET_DURATION_SECONDS,
+    targetDurationSeconds,
     hook: segments[0].text,
     narrationSegments: segments,
     retention: {
@@ -174,7 +183,7 @@ function fallbackDraft({ config, plan }) {
       },
       {
         type: "music",
-        promptOrQuery: "Minimal original cinematic pulse, 20 seconds, no vocals.",
+        promptOrQuery: `Minimal original cinematic pulse, ${targetDurationSeconds} seconds, no vocals.`,
         rightsNote: "Use a licensed royalty-free track or an original track cleared for YouTube."
       }
     ],
@@ -191,6 +200,36 @@ function fallbackDraft({ config, plan }) {
       "All readable English text is intended for captions or local overlays, not AI-generated footage."
     ]
   };
+}
+
+function buildSegments(concept, targetDurationSeconds) {
+  if (targetDurationSeconds === TARGET_DURATION_SECONDS) {
+    return concept.segments.map(([start, end, text, visual]) => ({ start, end, text, visual }));
+  }
+  const [, , hookText, hookVisual] = concept.segments[0];
+  const [, , stakesText, stakesVisual] = concept.segments[1];
+  const [, , tensionText, tensionVisual] = concept.segments[2];
+  const [, , payoffText, payoffVisual] = concept.segments[3];
+  const [, , loopText, loopVisual] = concept.segments[4];
+  return [
+    { start: 0, end: 3, text: hookText, visual: hookVisual },
+    { start: 3, end: 8, text: stakesText, visual: stakesVisual },
+    { start: 8, end: 15, text: tensionText, visual: tensionVisual },
+    { start: 15, end: 21, text: concept.proof, visual: "Show one concrete visual change that proves the tension matters." },
+    { start: 21, end: 26, text: payoffText, visual: payoffVisual },
+    { start: 26, end: 30, text: loopText, visual: loopVisual }
+  ];
+}
+
+function resolveDuration(value, config) {
+  const allowed = Array.isArray(config.scriptDurationOptionsSeconds)
+    ? config.scriptDurationOptionsSeconds.map(Number)
+    : [TARGET_DURATION_SECONDS, 30];
+  const requested = value === undefined ? Number(config.defaultDurationSeconds || TARGET_DURATION_SECONDS) : Number(value);
+  if (!allowed.includes(requested)) {
+    throw new Error(`Unsupported script duration ${value}. Choose one of: ${allowed.join(", ")} seconds.`);
+  }
+  return requested;
 }
 
 function normalizeRetention(retention, segments) {

@@ -26,7 +26,7 @@ try {
     printResult("plan", result);
   } else if (command === "draft") {
     const episodeDir = await resolveEpisodeDir(args);
-    const draft = await draftEpisode({ episodeDir });
+    const draft = await draftEpisode({ episodeDir, durationSeconds: args.duration });
     const captionPath = await writeCaptions({ episodeDir });
     const render = await renderStoryboard({ episodeDir });
     printResult("draft", { episodeDir, captionPath, render, title: draft.title });
@@ -94,7 +94,7 @@ try {
   } else if (command === "daily") {
     const date = args.date || todayIso();
     const planned = await planEpisode({ date });
-    const draft = await draftEpisode({ episodeDir: planned.episodeDir });
+    const draft = await draftEpisode({ episodeDir: planned.episodeDir, durationSeconds: args.duration });
     const captionPath = await writeCaptions({ episodeDir: planned.episodeDir });
     const render = await renderStoryboard({ episodeDir: planned.episodeDir });
     const qa = await qaEpisode({ episodeDir: planned.episodeDir });
@@ -141,6 +141,7 @@ Usage:
   node src/cli.js daily --dry-run
   node src/cli.js plan --date 2026-06-27
   node src/cli.js draft --episode episodes/2026-06-27-topic
+  node src/cli.js draft --episode episodes/2026-06-27-topic --duration 30
   node src/cli.js qa --episode episodes/2026-06-27-topic
   node src/cli.js upload --episode episodes/2026-06-27-topic --dry-run
   node src/cli.js upload --episode episodes/2026-06-27-topic --video video-ai-preview.mp4 --dry-run

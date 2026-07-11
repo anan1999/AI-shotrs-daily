@@ -11,6 +11,7 @@
   "brandVoice": "Sharp, practical, cinematic, skeptical of lazy automation, focused on retention over volume.",
   "tagline": "Hook. Payoff. Loop.",
   "defaultDurationSeconds": 20,
+  "scriptDurationOptionsSeconds": [20, 30],
   "defaultPrivacyStatus": "private",
   "syntheticMedia": true,
   "madeForKids": false,

@@ -40,3 +40,27 @@ test("local script fallback creates an English 20-second retention story", async
     await rm(episodeDir, { recursive: true, force: true });
   }
 });
+
+test("30-second mode adds a concrete proof beat before the payoff", async () => {
+  const episodeDir = await mkdtemp(path.join(os.tmpdir(), "daily-shorts-draft-"));
+  const previousKey = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "";
+
+  try {
+    await writeFile(path.join(episodeDir, "plan.json"), JSON.stringify({
+      chosen: { id: "creator-money-004", title: "More AI videos are not the goal" }
+    }));
+    const draft = await draftEpisode({ episodeDir, durationSeconds: 30 });
+
+    assert.equal(draft.targetDurationSeconds, 30);
+    assert.equal(draft.narrationSegments.length, 6);
+    assert.equal(draft.narrationSegments.at(-1).end, 30);
+    assert.equal(draft.narrationSegments[3].start, 15);
+    assert.equal(draft.narrationSegments[3].end, 21);
+    assert.ok(draft.narrationSegments[3].text.length >= 12);
+  } finally {
+    if (previousKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = previousKey;
+    await rm(episodeDir, { recursive: true, force: true });
+  }
+});

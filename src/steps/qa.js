@@ -22,7 +22,7 @@ export async function qaEpisode({ episodeDir }) {
   addCheck(checks, "retention_structure", hasRetentionStructure(draft), {
     required: ["promise", "tension", "payoff", "loopLine"]
   });
-  addCheck(checks, "short_form_pacing", isShortFormPacing(draft), {
+  addCheck(checks, "short_form_pacing", isShortFormPacing(draft, config), {
     targetDurationSeconds: draft.targetDurationSeconds,
     segmentCount: draft.narrationSegments?.length || 0,
     severity: "warning"
@@ -109,10 +109,13 @@ function hasRetentionStructure(draft) {
   return ["promise", "tension", "payoff", "loopLine"].every((key) => String(retention[key] || "").trim().length >= 4);
 }
 
-function isShortFormPacing(draft) {
+function isShortFormPacing(draft, config) {
   const duration = Number(draft.targetDurationSeconds || 0);
   const segments = draft.narrationSegments || [];
-  return duration >= 15 && duration <= 25 && segments.length >= 4 && segments.length <= 6 && Number(segments[0]?.start) === 0;
+  const allowed = Array.isArray(config.scriptDurationOptionsSeconds)
+    ? config.scriptDurationOptionsSeconds.map(Number)
+    : [20, 30];
+  return allowed.includes(duration) && segments.length >= 4 && segments.length <= 6 && Number(segments[0]?.start) === 0 && Number(segments.at(-1)?.end) === duration;
 }
 
 async function readLatestRetentionGate(episodeDir) {
