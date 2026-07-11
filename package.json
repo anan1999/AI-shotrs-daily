@@ -35,7 +35,8 @@
     "sora:resume": "node scripts/resume-sora-video.mjs",
     "provider:generate": "node src/cli.js provider-generate",
     "codex:daily": "node src/cli.js daily --dry-run && node src/cli.js report && node src/cli.js doctor",
-    "smoke": "node src/cli.js daily --date 2026-06-27 --dry-run"
+    "smoke": "node src/cli.js daily --date 2026-06-27 --dry-run",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"

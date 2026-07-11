@@ -16,6 +16,17 @@ export async function qaEpisode({ episodeDir }) {
   addCheck(checks, "has_hook", Boolean(draft.hook && draft.hook.length >= 8), {
     hook: draft.hook
   });
+  addCheck(checks, "english_script", isEnglishScript(draft), {
+    language: "English-only channel output"
+  });
+  addCheck(checks, "retention_structure", hasRetentionStructure(draft), {
+    required: ["promise", "tension", "payoff", "loopLine"]
+  });
+  addCheck(checks, "short_form_pacing", isShortFormPacing(draft), {
+    targetDurationSeconds: draft.targetDurationSeconds,
+    segmentCount: draft.narrationSegments?.length || 0,
+    severity: "warning"
+  });
   addCheck(checks, "has_captions", await pathExists(path.join(episodeDir, "captions.srt")), {});
   addCheck(checks, "metadata_privacy", ["private", "unlisted"].includes(metadata.privacyStatus), {
     privacyStatus: metadata.privacyStatus
@@ -63,6 +74,12 @@ function buildNextActions({ failed, warnings }) {
   if (failed.some((check) => check.name === "asset_rights_notes")) {
     actions.push("Add rights notes for every asset before publishing.");
   }
+  if (failed.some((check) => check.name === "english_script")) {
+    actions.push("Rewrite the script in English before generating footage or captions.");
+  }
+  if (failed.some((check) => check.name === "retention_structure")) {
+    actions.push("Add a clear promise, tension, payoff, and looping final line to the script.");
+  }
   if (warnings.some((check) => check.name === "video_file_present")) {
     actions.push("Render video.mp4 before a real YouTube upload. Storyboard output is ready for review.");
   }
@@ -74,6 +91,28 @@ function buildNextActions({ failed, warnings }) {
   }
   if (!actions.length) actions.push("Ready for private/unlisted upload.");
   return actions;
+}
+
+function isEnglishScript(draft) {
+  const text = [
+    draft.title,
+    draft.hook,
+    ...(draft.narrationSegments || []).map((segment) => segment.text),
+    draft.metadata?.title,
+    draft.metadata?.description
+  ].join(" ");
+  return /^[\x00-\x7F]*$/.test(text) && /[A-Za-z]/.test(text);
+}
+
+function hasRetentionStructure(draft) {
+  const retention = draft.retention || {};
+  return ["promise", "tension", "payoff", "loopLine"].every((key) => String(retention[key] || "").trim().length >= 4);
+}
+
+function isShortFormPacing(draft) {
+  const duration = Number(draft.targetDurationSeconds || 0);
+  const segments = draft.narrationSegments || [];
+  return duration >= 15 && duration <= 25 && segments.length >= 4 && segments.length <= 6 && Number(segments[0]?.start) === 0;
 }
 
 async function readLatestRetentionGate(episodeDir) {

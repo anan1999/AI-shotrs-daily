@@ -15,7 +15,13 @@ export async function renderStoryboard({ episodeDir }) {
     format: {
       resolution: "1080x1920",
       aspectRatio: "9:16",
-      maxDurationSeconds: 180
+      maxDurationSeconds: 60
+    },
+    retention: draft.retention || null,
+    editBrief: {
+      pacing: "hook at 0s, tension by 6s, payoff before the final 3 seconds, loop ending",
+      captionPolicy: "Render readable English captions locally; keep generated footage text-free.",
+      overlayBeats: draft.retention?.overlayBeats || []
     },
     segments: draft.narrationSegments.map((segment) => ({
       start: segment.start,
