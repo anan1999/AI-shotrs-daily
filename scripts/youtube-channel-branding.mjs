@@ -15,7 +15,10 @@ const bannerPath = path.resolve(root, args.banner || "assets/channel/ai-shorts-l
 const apply = Boolean(args.apply);
 const plan = await readJson(planPath);
 const accessToken = await getYoutubeAccessToken();
-const reportPath = path.resolve(root, args.out || "config/youtube_channel_branding_result.json");
+const defaultReport = apply
+  ? "config/youtube_channel_branding_result.json"
+  : "config/youtube_channel_branding_dry_run.json";
+const reportPath = path.resolve(root, args.out || defaultReport);
 
 const headers = {
   authorization: `Bearer ${accessToken}`

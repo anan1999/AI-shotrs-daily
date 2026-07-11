@@ -1,8 +1,17 @@
 {
-  "status": "designed_not_applied",
-  "reason": "Current OAuth flow is scoped for youtube.upload. Channel branding updates require additional YouTube channel-management authorization.",
+  "status": "partially_applied",
+  "reason": "YouTube Data API applied the banner, description, keywords, and default language. YouTube kept the visible channel title as Andrew; avatar and handle still need YouTube Studio UI.",
   "channelId": "UCWmB1JOII4PFM0bkF7OY3tw",
   "currentChannelTitleFromUpload": "Andrew",
+  "applied": {
+    "banner": true,
+    "description": true,
+    "keywords": true,
+    "defaultLanguage": "en",
+    "visibleTitle": false,
+    "avatar": false,
+    "handle": false
+  },
   "recommended": {
     "name": "AI Shorts Lab",
     "handle": "@AIShortsLab",

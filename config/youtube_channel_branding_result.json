@@ -1,6 +1,6 @@
 {
-  "status": "DRY_RUN",
-  "generatedAt": "2026-06-28T08:30:19.954Z",
+  "status": "APPLIED",
+  "generatedAt": "2026-07-11T07:28:03.218Z",
   "planPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\config\\youtube_channel_update_plan.json",
   "bannerPath": "C:\\Users\\hi\\Documents\\Codex\\2026-06-27\\new-chat-2\\outputs\\daily-shorts-agent\\assets\\channel\\ai-shorts-lab-banner-2560x1440.png",
   "channel": {
@@ -8,7 +8,11 @@
     "currentTitle": "Andrew",
     "requestedTitle": "AI Shorts Lab"
   },
-  "banner": null,
+  "banner": {
+    "kind": "youtube#channelBannerResource",
+    "etag": "HKs3Oi1-I6D886v45zE32QW5TXQ",
+    "url": "https://yt3.googleusercontent.com/UEPzQiZbjyk3bvM3Bfr6wYgQIgt7VQyyszItnBotnpimpNSCeKugVFinZtFdjDI5yMZa1T-0"
+  },
   "requestedBody": {
     "id": "UCWmB1JOII4PFM0bkF7OY3tw",
     "brandingSettings": {
@@ -19,10 +23,25 @@
         "defaultLanguage": "en"
       },
       "image": {
-        "bannerExternalUrl": "<banner-url-from-channelBanners.insert>"
+        "bannerExternalUrl": "https://yt3.googleusercontent.com/UEPzQiZbjyk3bvM3Bfr6wYgQIgt7VQyyszItnBotnpimpNSCeKugVFinZtFdjDI5yMZa1T-0"
       }
     }
   },
-  "update": null,
+  "update": {
+    "kind": "youtube#channel",
+    "etag": "GUt_dzkL_xdrDBvAlYFRNjOAFiM",
+    "id": "UCWmB1JOII4PFM0bkF7OY3tw",
+    "brandingSettings": {
+      "channel": {
+        "title": "Andrew",
+        "description": "AI video experiments for creators who want stronger hooks, cleaner prompts, and better retention.\n\nWe test Sora, short-form formats, automation workflows, and creator monetization ideas in public. No guaranteed-income claims, no fake analytics, no lazy volume plays. Every video asks one question: would a real viewer finish this?\n\nSynthetic media disclosed.",
+        "keywords": "\"AI Shorts\" \"AI video\" Sora \"YouTube Shorts\" \"creator economy\" \"audience retention\" \"content strategy\"",
+        "defaultLanguage": "en"
+      },
+      "image": {
+        "bannerExternalUrl": "https://yt3.googleusercontent.com/UEPzQiZbjyk3bvM3Bfr6wYgQIgt7VQyyszItnBotnpimpNSCeKugVFinZtFdjDI5yMZa1T-0"
+      }
+    }
+  },
   "note": "Channel avatar and handle are not updated by this YouTube Data API script; use YouTube Studio if needed."
 }
