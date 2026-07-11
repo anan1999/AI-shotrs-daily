@@ -1,0 +1,54 @@
+{
+  "kind": "youtube#video",
+  "etag": "UjnOYCSAS_dr3cXlvjsUvFseQuQ",
+  "id": "5yeP8GNRaCc",
+  "snippet": {
+    "publishedAt": "2026-07-11T08:20:31Z",
+    "channelId": "UCWmB1JOII4PFM0bkF7OY3tw",
+    "title": "Expensive AI Video Can Still Be Boring #Shorts",
+    "description": "Better AI tools can make a video look expensive. They cannot make a boring idea feel worth watching.\n\nThis short tests a simple rule for creators: build the tension first, then let AI amplify it.\n\nSynthetic media disclosed.",
+    "thumbnails": {
+      "default": {
+        "url": "https://i9.ytimg.com/vi/5yeP8GNRaCc/default.jpg?sqp=CLD5x9IG&rs=AOn4CLBqnhP-8wXQj7YC65iOJPE_JC9-Kw",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i9.ytimg.com/vi/5yeP8GNRaCc/mqdefault.jpg?sqp=CLD5x9IG&rs=AOn4CLAWkGOfW42d8DXRIHuTfI4pQQanLQ",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i9.ytimg.com/vi/5yeP8GNRaCc/hqdefault.jpg?sqp=CLD5x9IG&rs=AOn4CLCKIs0EXO2vZwjuRf_NxQgetZMC-g",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "channelTitle": "Andrew",
+    "tags": [
+      "AI creators",
+      "AI video",
+      "Sora",
+      "YouTube Shorts",
+      "content strategy",
+      "creator economy",
+      "short form video",
+      "storytelling"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "localized": {
+      "title": "Expensive AI Video Can Still Be Boring #Shorts",
+      "description": "Better AI tools can make a video look expensive. They cannot make a boring idea feel worth watching.\n\nThis short tests a simple rule for creators: build the tension first, then let AI amplify it.\n\nSynthetic media disclosed."
+    }
+  },
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  }
+}

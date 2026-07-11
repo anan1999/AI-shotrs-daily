@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-11T08:14:40.648Z",
+  "generatedAt": "2026-07-11T08:21:14.851Z",
   "channel": {
     "channelName": "AI Shorts Lab",
     "handleIdeas": [
@@ -128,8 +128,8 @@
     "totalEpisodes": 2,
     "qaPassed": 1,
     "retentionPassed": 1,
-    "uploaded": 1,
-    "privateUploads": 0,
+    "uploaded": 2,
+    "privateUploads": 1,
     "totalCostUsd": 9.6,
     "tokenCostUsd": 0.0712,
     "totalTokens": 3602,
@@ -418,7 +418,13 @@
       "qaStatus": "PASS_WITH_WARNINGS",
       "publishBlockingIssues": [],
       "title": "The AI Shorts Test: Would a Stranger Finish This?",
-      "upload": null,
+      "upload": {
+        "status": "uploaded",
+        "privacyStatus": "private",
+        "videoId": "5yeP8GNRaCc",
+        "publishedAt": "2026-07-11T08:20:31Z",
+        "channelTitle": "Andrew"
+      },
       "sora": {
         "stage": "completed",
         "status": "completed",
