@@ -1,13 +1,6 @@
 # Daily Shorts Agent
 
-A small, review-first AI assistant for making one YouTube Shorts draft per day.
-
-This project is intentionally conservative:
-
-- It creates a complete daily episode package before publishing.
-- It defaults to `private` upload metadata.
-- It treats rendering and public publishing as replaceable, opt-in adapters.
-- It records every episode under `episodes/YYYY-MM-DD-topic/`.
+Daily Shorts Agent is a review-first MVP for drafting one YouTube Short per day. It saves each episode’s script, captions, storyboard, QA report, and upload request in a dated folder. Review that package before rendering with the tool you choose. The upload workflow defaults to a dry run and private visibility. A real upload requires explicit setup.
 
 ## Quick Start
 
@@ -135,3 +128,4 @@ Other renderer options:
 - ShortGPT: https://github.com/RayVentura/ShortGPT
 - YouTube Data API `videos.insert`: https://developers.google.com/youtube/v3/docs/videos/insert
 - YouTube Shorts creator help: https://support.google.com/youtube/answer/10059070
+
